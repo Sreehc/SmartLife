@@ -1,0 +1,54 @@
+.page {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #6f6154;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.header,
+.orderCard {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.header p,
+.orderCard p,
+.orderCard span {
+  margin: 0;
+  color: #6f6154;
+}
+
+.header h1,
+.orderCard h2,
+.orderCard strong {
+  margin: 0;
+  color: #1f1a17;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.orderCard {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  text-align: left;
+}
+
+.skeleton {
+  height: 180px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, rgba(239, 232, 222, 0.92), rgba(248, 242, 235, 0.96));
+}

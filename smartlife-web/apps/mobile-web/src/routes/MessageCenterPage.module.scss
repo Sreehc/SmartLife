@@ -1,0 +1,160 @@
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #745f4c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.headerCard,
+.noticeBar,
+.socialCard,
+.messageCard,
+.skeletonCard {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.headerCard {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.eyebrow,
+.messageCategory {
+  margin: 0;
+  color: #c45d2f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headerCard h1,
+.messageHead h2 {
+  margin: 0;
+  color: #201915;
+}
+
+.description,
+.messageContent {
+  margin: 0;
+  color: #6f5d4c;
+  line-height: 1.6;
+}
+
+.friendButton,
+.categoryTab {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 248, 241, 0.92);
+  color: #2a211d;
+  font-weight: 700;
+}
+
+.noticeBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 18px;
+  color: #5e4c3f;
+}
+
+.socialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.socialCard {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  text-align: left;
+}
+
+.socialCard strong,
+.socialCard p,
+.socialCard span {
+  margin: 0;
+}
+
+.socialCard strong {
+  color: #201915;
+}
+
+.socialCard p,
+.socialCard span {
+  color: #6f5d4c;
+}
+
+.categoryBar {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.categoryTab {
+  padding: 10px 16px;
+}
+
+.categoryTabActive {
+  background: #201915;
+  color: #fff5ec;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.messageCard {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.messageCardRead {
+  opacity: 0.8;
+}
+
+.messageHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.messageHead span,
+.messageMeta span {
+  color: #8a755f;
+  font-size: 12px;
+}
+
+.messageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.messageMeta strong {
+  color: #2a211d;
+}
+
+.skeletonCard {
+  min-height: 120px;
+  background: linear-gradient(120deg, rgba(239, 232, 222, 0.92), rgba(248, 242, 235, 0.96));
+}
+
+@media (max-width: 720px) {
+  .socialGrid {
+    grid-template-columns: 1fr;
+  }
+}

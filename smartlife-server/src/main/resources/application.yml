@@ -1,0 +1,83 @@
+spring:
+  application:
+    name: smartlife-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/smartlife?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  cache:
+    type: caffeine
+  mail:
+    host: localhost
+    port: 1025
+    username: ""
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        missing-queues-fatal: false
+
+server:
+  port: 8080
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.smartlife.modules
+  configuration:
+    map-underscore-to-camel-case: true
+
+smartlife:
+  jwt:
+    issuer: smartlife
+    secret: change-me
+    expire-seconds: 7200
+    refresh-expire-seconds: 604800
+  cache:
+    default-ttl-seconds: 300
+  auth:
+    code-expire-seconds: 300
+    code-resend-interval-seconds: 60
+    code-daily-limit: 20
+    dev-debug-code-enabled: true
+  mail:
+    enabled: false
+    from: noreply@smartlife.local
+  location:
+    default-city-code: SH
+  media:
+    public-root: storage/public
+    public-url-prefix: /media
+  flashsale:
+    redis-prefix: flashsale
+    queue-name: flashsale.order.create.queue
+    exchange: flashsale.order.exchange
+    routing-key: flashsale.order.create
+    task-expire-seconds: 900
+    consumer-enabled: false
+  admin:
+    default-admin-email: user1@smartlife.local
+  smartlife-ai:
+    enabled: true
+    base-url: http://localhost:8000
+    internal-token: ${SMARTLIFE_AI_INTERNAL_TOKEN:MISSING-USE-local-profile-or-env}
+    connect-timeout-ms: 1000
+    read-timeout-ms: 8000
+    circuit-breaker:
+      failure-threshold: 5
+      open-duration-ms: 30000

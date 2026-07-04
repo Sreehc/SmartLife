@@ -1,0 +1,43 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #6f6154;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.card p,
+.card h1 {
+  margin: 0;
+}
+
+.card p {
+  color: #6f6154;
+}
+
+.card h1 {
+  color: #1f1a17;
+}
+
+.card textarea {
+  min-height: 160px;
+  padding: 16px;
+  border: 1px solid rgba(31, 26, 23, 0.12);
+  border-radius: 20px;
+  resize: vertical;
+  font: inherit;
+}

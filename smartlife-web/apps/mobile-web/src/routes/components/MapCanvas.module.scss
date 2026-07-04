@@ -1,0 +1,91 @@
+.canvas,
+.fallbackCanvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  min-height: 100%;
+}
+
+.errorSurface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  padding: 24px;
+  background: linear-gradient(180deg, #f0e5d6 0%, #efe0cc 100%);
+  color: #211b17;
+  text-align: center;
+}
+
+.errorSurface span {
+  color: #6d5f53;
+  font-size: 13px;
+}
+
+.fallbackCanvas {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.42), transparent 18%),
+    radial-gradient(circle at 68% 24%, rgba(255, 214, 153, 0.38), transparent 22%),
+    linear-gradient(180deg, #efe4d6 0%, #e9dbc9 100%);
+}
+
+.gridTexture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 100, 79, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 100, 79, 0.08) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.cityBadge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #5d4f43;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.marker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  min-width: 84px;
+  padding: 10px 12px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f1a17;
+  box-shadow: 0 14px 24px rgba(60, 44, 26, 0.12);
+  transform: translate(-50%, -50%);
+  text-align: left;
+}
+
+.marker span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.marker strong {
+  color: #bd552f;
+  font-size: 13px;
+}
+
+.markerActive {
+  background: #1f1a17;
+  color: #fff7ef;
+}
+
+.markerActive strong {
+  color: #ffbf8b;
+}

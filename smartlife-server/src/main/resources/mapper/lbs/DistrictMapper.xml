@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.lbs.mapper.DistrictMapper">
+
+    <select id="findByCityId" resultType="com.smartlife.modules.lbs.dto.DistrictInfoResponse">
+        select id, city_id as cityId, name
+        from district
+        where city_id = #{cityId}
+        order by id asc
+    </select>
+</mapper>

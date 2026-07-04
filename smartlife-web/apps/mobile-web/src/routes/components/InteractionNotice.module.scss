@@ -1,0 +1,21 @@
+.notice {
+  padding: 12px 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.noticeDefault {
+  background: rgba(255, 244, 233, 0.92);
+  color: #8d522f;
+}
+
+.noticeSuccess {
+  background: rgba(233, 250, 239, 0.92);
+  color: #216f42;
+}
+
+.noticeError {
+  background: rgba(255, 232, 232, 0.92);
+  color: #b23e3e;
+}

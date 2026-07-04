@@ -1,0 +1,236 @@
+.page {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 92px;
+}
+
+.topBar {
+  display: grid;
+  gap: 12px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #7e6a59;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #251f1a;
+  font-size: 14px;
+  box-shadow: 0 12px 24px rgba(60, 44, 26, 0.08);
+}
+
+.searchBar strong {
+  color: #bd552f;
+  font-size: 13px;
+}
+
+.chipRow {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.chip {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(247, 239, 231, 0.8);
+  color: #65584c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chipActive {
+  background: #1f1a17;
+  color: #fff7ef;
+}
+
+.canvasShell {
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 34px;
+  background: linear-gradient(180deg, #eee7dc 0%, #efe3d4 100%);
+  box-shadow: 0 16px 34px rgba(60, 44, 26, 0.1);
+}
+
+.floatingActions {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  z-index: 4;
+  display: grid;
+  gap: 10px;
+}
+
+.floatButton,
+.floatButtonStrong {
+  min-width: 70px;
+  padding: 10px 12px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1f1a17;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 18px rgba(60, 44, 26, 0.08);
+}
+
+.floatButtonStrong {
+  background: #1f1a17;
+  color: #fff7ef;
+}
+
+.fallbackBanner {
+  position: absolute;
+  bottom: 180px;
+  left: 16px;
+  z-index: 4;
+  display: grid;
+  gap: 4px;
+  max-width: 240px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(31, 26, 23, 0.82);
+  color: #fff7ef;
+  backdrop-filter: blur(18px);
+}
+
+.fallbackBanner span {
+  color: rgba(255, 247, 239, 0.78);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.drawer {
+  display: grid;
+  gap: 14px;
+  padding: 12px 16px 16px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 16px 34px rgba(60, 44, 26, 0.08);
+  transition: transform 180ms ease;
+}
+
+.drawerExpanded {
+  transform: translateY(-6px);
+}
+
+.drawerGrip {
+  justify-self: center;
+  width: 52px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(31, 26, 23, 0.12);
+}
+
+.drawerLoading {
+  color: #726456;
+  font-size: 14px;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawerEyebrow {
+  margin: 0 0 6px;
+  color: #bd552f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drawerHeader h2 {
+  margin: 0;
+  color: #211b17;
+  font-family: 'Iowan Old Style', 'Songti SC', 'STSong', serif;
+  font-size: 28px;
+}
+
+.drawerScore {
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #1f1a17;
+  color: #fff7ef;
+  font-weight: 800;
+}
+
+.drawerMeta,
+.drawerTags,
+.drawerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.drawerMeta span,
+.poiHint span {
+  color: #6d5f53;
+  font-size: 13px;
+}
+
+.drawerTags span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 117, 63, 0.1);
+  color: #bd552f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.poiHint {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(247, 239, 231, 0.84);
+}
+
+.poiHint strong {
+  color: #1f1a17;
+  font-size: 13px;
+}
+
+.drawerActions {
+  justify-content: space-between;
+}
+
+.drawerGhost {
+  min-width: 110px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: white;
+  color: #1f1a17;
+  font-weight: 700;
+}
+
+@media (min-width: 860px) {
+  .page {
+    max-width: 1020px;
+  }
+
+  .canvasShell {
+    min-height: 560px;
+  }
+}

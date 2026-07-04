@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/types" },
+    { "path": "./packages/utils" },
+    { "path": "./packages/api" },
+    { "path": "./packages/ui" },
+    { "path": "./apps/mobile-web" },
+    { "path": "./apps/admin" }
+  ]
+}

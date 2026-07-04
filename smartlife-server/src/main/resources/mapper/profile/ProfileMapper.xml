@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.profile.mapper.ProfileMapper">
+
+    <select id="findFavoriteMerchants" resultType="com.smartlife.modules.profile.dto.FavoriteMerchantItemResponse">
+        select
+            m.id as merchantId,
+            m.name as merchantName,
+            coalesce(max(mt.cover_url), max(mt.media_url), 'https://example.com/assets/merchant-cover-default.jpg') as cover,
+            m.rating,
+            m.sale_count as saleCount,
+            m.avg_price as avgPrice,
+            concat(d.name, ' · 1.2km') as distanceText,
+            c.title as couponBrief,
+            date_format(fm.created_at, '%Y-%m-%d %H:%i:%s') as favoritedAt
+        from favorite_merchant fm
+        join merchant m on m.id = fm.merchant_id
+        left join district d on d.id = m.district_id
+        left join coupon c on c.merchant_id = m.id and c.status in ('ONGOING', 'NOT_STARTED')
+        left join post_merchant_rel pmr on pmr.merchant_id = m.id
+        left join post_media mt on mt.post_id = pmr.post_id
+        where fm.user_id = #{userId}
+        group by m.id, m.name, m.rating, m.sale_count, m.avg_price, d.name, c.title, fm.created_at
+        order by fm.created_at desc
+    </select>
+
+    <select id="findFavoritePosts" resultType="com.smartlife.modules.profile.dto.FavoritePostItemResponse">
+        select
+            p.id as postId,
+            p.post_type as postType,
+            p.title,
+            coalesce(max(pm.cover_url), max(pm.media_url), '') as cover,
+            u.id as authorId,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            date_format(pf.created_at, '%Y-%m-%d %H:%i:%s') as favoritedAt
+        from post_favorite pf
+        join post p on p.id = pf.post_id
+        join user u on u.id = p.author_id
+        left join post_media pm on pm.post_id = p.id
+        where pf.user_id = #{userId}
+        group by p.id, p.post_type, p.title, u.id, u.nickname, u.avatar, p.like_count, p.favorite_count, p.comment_count, pf.created_at
+        order by pf.created_at desc
+    </select>
+
+    <select id="countFavoriteMerchants" resultType="int">
+        select count(1)
+        from favorite_merchant
+        where user_id = #{userId}
+    </select>
+
+    <select id="countFavoritePosts" resultType="int">
+        select count(1)
+        from post_favorite
+        where user_id = #{userId}
+    </select>
+
+    <select id="countPendingReviews" resultType="int">
+        select count(1)
+        from orders o
+        where o.user_id = #{userId}
+          and o.status = 'VERIFIED'
+          and not exists (
+              select 1 from review r where r.order_id = o.id and r.user_id = #{userId}
+          )
+    </select>
+
+    <select id="countAvailableCoupons" resultType="int">
+        select count(1)
+        from user_coupon_claim
+        where user_id = #{userId}
+          and status in ('CLAIMED', 'ORDERED')
+    </select>
+
+    <select id="countPublishedContents" resultType="int">
+        select count(1)
+        from post
+        where author_id = #{userId}
+          and status = 'PUBLISHED'
+    </select>
+
+    <select id="countPublishedNotes" resultType="int">
+        select count(1)
+        from post
+        where author_id = #{userId}
+          and status = 'PUBLISHED'
+          and post_type in ('NOTE', 'SHORT_VIDEO')
+    </select>
+
+    <select id="countCheckins" resultType="int">
+        select count(1)
+        from post p
+        join post_merchant_rel rel on rel.post_id = p.id
+        where p.author_id = #{userId}
+          and rel.relation_type = 'CHECKIN'
+    </select>
+
+    <select id="countDistinctBrowsedCities" resultType="int">
+        select count(distinct c.id)
+        from recent_browse rb
+        left join merchant m on m.id = rb.merchant_id
+        left join district d on d.id = m.district_id
+        left join city c on c.id = d.city_id
+        where rb.user_id = #{userId}
+    </select>
+
+    <select id="countRecentBrowse" resultType="int">
+        select count(1)
+        from recent_browse
+        where user_id = #{userId}
+    </select>
+
+    <select id="findRecentBrowse" resultType="com.smartlife.modules.profile.dto.RecentBrowseRecord">
+        select
+            id,
+            user_id as userId,
+            target_type as targetType,
+            target_id as targetId,
+            merchant_id as merchantId,
+            cover,
+            title,
+            date_format(browsed_at, '%Y-%m-%d %H:%i:%s') as browsedAt
+        from recent_browse
+        where user_id = #{userId}
+        order by browsed_at desc, id desc
+        limit #{limit}
+    </select>
+
+    <insert id="upsertRecentBrowse" parameterType="com.smartlife.modules.profile.entity.RecentBrowseEntity">
+        insert into recent_browse (
+            user_id,
+            target_type,
+            target_id,
+            merchant_id,
+            cover,
+            title,
+            browsed_at
+        ) values (
+            #{userId},
+            #{targetType},
+            #{targetId},
+            #{merchantId},
+            #{cover},
+            #{title},
+            #{browsedAt}
+        )
+        on duplicate key update
+            merchant_id = values(merchant_id),
+            cover = values(cover),
+            title = values(title),
+            browsed_at = values(browsed_at)
+    </insert>
+
+    <select id="findUserReviews" resultType="com.smartlife.modules.profile.dto.UserReviewRecord">
+        select
+            r.id as reviewId,
+            r.order_id as orderId,
+            r.merchant_id as merchantId,
+            m.name as merchantName,
+            r.score,
+            coalesce(r.content, '') as content,
+            r.like_count as likeCount,
+            date_format(r.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from review r
+        join merchant m on m.id = r.merchant_id
+        where r.user_id = #{userId}
+          and r.status = 'PUBLISHED'
+        order by r.created_at desc, r.id desc
+    </select>
+
+    <select id="findGrowthRecords" resultType="com.smartlife.modules.profile.dto.GrowthRecordItemResponse">
+        select
+            event_type as eventType,
+            growth_value as growthValue,
+            biz_id as bizId,
+            date_format(created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from user_growth
+        where user_id = #{userId}
+        order by created_at desc, id desc
+        limit #{limit}
+    </select>
+
+    <select id="hasGrowthEvent" resultType="int">
+        select count(1)
+        from user_growth
+        where user_id = #{userId}
+          and event_type = #{eventType}
+          and biz_id = #{bizId}
+    </select>
+
+    <insert id="insertGrowthRecord">
+        insert into user_growth (user_id, event_type, growth_value, biz_id, created_at)
+        values (#{userId}, #{eventType}, #{growthValue}, #{bizId}, now())
+    </insert>
+
+    <select id="sumGrowthValue" resultType="int">
+        select coalesce(sum(growth_value), 0)
+        from user_growth
+        where user_id = #{userId}
+    </select>
+
+    <update id="updateCreatorGrowthAndLevel">
+        update creator_profile
+        set growth_value = #{growthValue},
+            level = #{level}
+        where user_id = #{userId}
+    </update>
+
+    <select id="countUserBadge" resultType="int">
+        select count(1)
+        from user_badge
+        where user_id = #{userId}
+          and badge_id = #{badgeId}
+    </select>
+
+    <select id="findBadgeIdByName" resultType="long">
+        select id
+        from badge_definition
+        where name = #{name}
+          and status = 'ACTIVE'
+        limit 1
+    </select>
+
+    <insert id="awardBadge">
+        insert into user_badge (user_id, badge_id, awarded_at)
+        values (#{userId}, #{badgeId}, now())
+    </insert>
+
+    <select id="countPublishGrowthEvents" resultType="int">
+        select count(1)
+        from user_growth
+        where user_id = #{userId}
+          and event_type in ('PUBLISH_NOTE', 'PUBLISH_GUIDE')
+    </select>
+
+    <select id="countCheckinGrowthEvents" resultType="int">
+        select count(1)
+        from user_growth
+        where user_id = #{userId}
+          and event_type = 'CHECKIN'
+    </select>
+</mapper>

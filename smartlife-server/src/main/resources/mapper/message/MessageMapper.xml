@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.message.mapper.MessageMapper">
+
+    <select id="countSocialLikesSince" resultType="int">
+        select count(1)
+        from post_like pl
+        join post p on p.id = pl.post_id
+        where p.author_id = #{userId}
+          and (#{since} is null or pl.created_at &gt; #{since})
+    </select>
+
+    <select id="countSocialFavoritesSince" resultType="int">
+        select count(1)
+        from post_favorite pf
+        join post p on p.id = pf.post_id
+        where p.author_id = #{userId}
+          and (#{since} is null or pf.created_at &gt; #{since})
+    </select>
+
+    <select id="countSocialCommentsSince" resultType="int">
+        select count(1)
+        from post_comment pc
+        join post p on p.id = pc.post_id
+        where p.author_id = #{userId}
+          and pc.user_id != #{userId}
+          and pc.status = 'PUBLISHED'
+          and (#{since} is null or pc.created_at &gt; #{since})
+    </select>
+
+    <select id="countNewFollowersSince" resultType="int">
+        select count(1)
+        from user_follow uf
+        where uf.followed_user_id = #{userId}
+          and (#{since} is null or uf.created_at &gt; #{since})
+    </select>
+
+    <select id="findSocialMessages" resultType="com.smartlife.modules.message.dto.SocialMessageRecord">
+        select * from (
+            select
+                'POST_LIKE' as sourceType,
+                pl.id as sourceId,
+                u.id as actorUserId,
+                u.nickname as actorNickname,
+                u.avatar as actorAvatar,
+                '点赞了你的内容' as title,
+                concat(u.nickname, ' 赞了你的《', p.title, '》') as content,
+                coalesce(pm.cover_url, pm.media_url) as cover,
+                'POST' as targetType,
+                p.id as targetId,
+                date_format(pl.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+            from post_like pl
+            join post p on p.id = pl.post_id
+            join user u on u.id = pl.user_id
+            left join post_media pm on pm.post_id = p.id
+            where p.author_id = #{userId}
+              <if test="subType != null and subType != '' and subType != 'LIKE_FAVORITE_HELPFUL'">
+                  and 1 = 0
+              </if>
+              <if test="since != null">
+                  and pl.created_at &gt; #{since}
+              </if>
+            group by pl.id, u.id, u.nickname, u.avatar, p.id, p.title, pl.created_at, pm.cover_url, pm.media_url
+            union all
+            select
+                'POST_FAVORITE' as sourceType,
+                pf.id as sourceId,
+                u.id as actorUserId,
+                u.nickname as actorNickname,
+                u.avatar as actorAvatar,
+                '收藏了你的内容' as title,
+                concat(u.nickname, ' 收藏了你的《', p.title, '》') as content,
+                coalesce(pm.cover_url, pm.media_url) as cover,
+                'POST' as targetType,
+                p.id as targetId,
+                date_format(pf.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+            from post_favorite pf
+            join post p on p.id = pf.post_id
+            join user u on u.id = pf.user_id
+            left join post_media pm on pm.post_id = p.id
+            where p.author_id = #{userId}
+              <if test="subType != null and subType != '' and subType != 'LIKE_FAVORITE_HELPFUL'">
+                  and 1 = 0
+              </if>
+              <if test="since != null">
+                  and pf.created_at &gt; #{since}
+              </if>
+            group by pf.id, u.id, u.nickname, u.avatar, p.id, p.title, pf.created_at, pm.cover_url, pm.media_url
+            union all
+            select
+                'COMMENT_MENTION' as sourceType,
+                pc.id as sourceId,
+                u.id as actorUserId,
+                u.nickname as actorNickname,
+                u.avatar as actorAvatar,
+                '评论了你的内容' as title,
+                concat(u.nickname, ' 评论了你的《', p.title, '》：', pc.content) as content,
+                coalesce(pm.cover_url, pm.media_url) as cover,
+                'POST' as targetType,
+                p.id as targetId,
+                date_format(pc.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+            from post_comment pc
+            join post p on p.id = pc.post_id
+            join user u on u.id = pc.user_id
+            left join post_media pm on pm.post_id = p.id
+            where p.author_id = #{userId}
+              and pc.user_id != #{userId}
+              and pc.status = 'PUBLISHED'
+              <if test="subType != null and subType != '' and subType != 'COMMENT_MENTION'">
+                  and 1 = 0
+              </if>
+              <if test="since != null">
+                  and pc.created_at &gt; #{since}
+              </if>
+            group by pc.id, u.id, u.nickname, u.avatar, p.id, p.title, pc.content, pc.created_at, pm.cover_url, pm.media_url
+            union all
+            select
+                'NEW_FOLLOWER' as sourceType,
+                uf.id as sourceId,
+                u.id as actorUserId,
+                u.nickname as actorNickname,
+                u.avatar as actorAvatar,
+                '关注了你' as title,
+                concat(u.nickname, ' 关注了你') as content,
+                u.avatar as cover,
+                'CREATOR' as targetType,
+                u.id as targetId,
+                date_format(uf.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+            from user_follow uf
+            join user u on u.id = uf.user_id
+            where uf.followed_user_id = #{userId}
+              <if test="subType != null and subType != '' and subType != 'NEW_FOLLOWER'">
+                  and 1 = 0
+              </if>
+              <if test="since != null">
+                  and uf.created_at &gt; #{since}
+              </if>
+        ) social_messages
+        order by createdAt desc
+        limit #{limit} offset #{offset}
+    </select>
+
+    <select id="findPersistentMessages" resultType="com.smartlife.modules.message.dto.MessageRecord">
+        select
+            id,
+            user_id as userId,
+            message_type as messageType,
+            title,
+            content,
+            is_read as isRead,
+            biz_id as bizId,
+            date_format(created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from message
+        where user_id = #{userId}
+          and message_type = #{messageType}
+        order by created_at desc, id desc
+        limit #{limit} offset #{offset}
+    </select>
+
+    <select id="findMessageById" resultType="com.smartlife.modules.message.dto.MessageRecord">
+        select
+            id,
+            user_id as userId,
+            message_type as messageType,
+            title,
+            content,
+            is_read as isRead,
+            biz_id as bizId,
+            date_format(created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from message
+        where id = #{messageId}
+        limit 1
+    </select>
+
+    <update id="markMessageRead">
+        update message
+        set is_read = 1
+        where id = #{messageId}
+          and user_id = #{userId}
+    </update>
+
+    <select id="findReadCursor" resultType="com.smartlife.modules.message.entity.MessageReadCursorEntity">
+        select
+            user_id as userId,
+            social_read_at as socialReadAt,
+            order_read_at as orderReadAt,
+            system_read_at as systemReadAt,
+            customer_service_read_at as customerServiceReadAt,
+            updated_at as updatedAt
+        from message_read_cursor
+        where user_id = #{userId}
+        limit 1
+    </select>
+
+    <insert id="insertReadCursor" parameterType="com.smartlife.modules.message.entity.MessageReadCursorEntity">
+        insert into message_read_cursor (
+            user_id,
+            social_read_at,
+            order_read_at,
+            system_read_at,
+            customer_service_read_at
+        ) values (
+            #{userId},
+            #{socialReadAt},
+            #{orderReadAt},
+            #{systemReadAt},
+            #{customerServiceReadAt}
+        )
+    </insert>
+
+    <update id="updateReadCursor">
+        update message_read_cursor
+        set social_read_at = #{socialReadAt},
+            order_read_at = #{orderReadAt},
+            system_read_at = #{systemReadAt},
+            customer_service_read_at = #{customerServiceReadAt}
+        where user_id = #{userId}
+    </update>
+</mapper>

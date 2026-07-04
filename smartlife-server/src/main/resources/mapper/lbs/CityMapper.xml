@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.lbs.mapper.CityMapper">
+
+    <select id="findHotCities" resultType="com.smartlife.modules.lbs.dto.CityInfoResponse">
+        select id, name, code, is_hot as isHot
+        from city
+        where is_hot = 1
+        order by id asc
+    </select>
+
+    <select id="findById" resultType="com.smartlife.modules.lbs.dto.CityInfoResponse">
+        select id, name, code, is_hot as isHot
+        from city
+        where id = #{id}
+        limit 1
+    </select>
+
+    <select id="findByCode" resultType="com.smartlife.modules.lbs.dto.CityInfoResponse">
+        select id, name, code, is_hot as isHot
+        from city
+        where code = #{code}
+        limit 1
+    </select>
+</mapper>

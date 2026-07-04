@@ -1,0 +1,66 @@
+.page {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 92px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #6f6154;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero,
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.hero p,
+.hero span,
+.panel p,
+.panel span {
+  margin: 0;
+  color: #6f6154;
+}
+
+.hero h1,
+.hero strong,
+.panel h2 {
+  margin: 0;
+  color: #1f1a17;
+}
+
+.hero strong {
+  font-size: 32px;
+}
+
+.actionBar {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+}
+
+.secondaryButton {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1f1a17;
+  font-weight: 700;
+}
+
+.skeleton {
+  height: 220px;
+  border-radius: 26px;
+  background: linear-gradient(120deg, rgba(239, 232, 222, 0.92), rgba(248, 242, 235, 0.96));
+}

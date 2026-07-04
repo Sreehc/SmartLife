@@ -1,0 +1,108 @@
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #725f50;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero,
+.panel,
+.heroSkeleton,
+.panelSkeleton {
+  border-radius: 24px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+}
+
+.hero {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  color: #fff8ef;
+  background: linear-gradient(145deg, rgba(33, 25, 21, 0.94), rgba(113, 78, 52, 0.82));
+}
+
+.eyebrow {
+  margin: 0;
+  color: rgba(255, 248, 239, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.hero p,
+.panel h2 {
+  margin: 0;
+}
+
+.progressTrack {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff814d 0%, #ffb362 100%);
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.ruleList,
+.badgeGrid,
+.recordList {
+  display: grid;
+  gap: 12px;
+}
+
+.ruleCard,
+.badgeCard,
+.recordCard {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 250, 245, 0.88);
+}
+
+.badgeGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.recordCard {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.recordCard strong,
+.recordCard p,
+.recordCard span,
+.badgeCard strong,
+.badgeCard p {
+  margin: 0;
+}
+
+.recordCard p,
+.badgeCard p {
+  color: #6f5d4c;
+}
+
+.heroSkeleton,
+.panelSkeleton {
+  min-height: 140px;
+  background: linear-gradient(120deg, rgba(239, 232, 222, 0.92), rgba(248, 242, 235, 0.96));
+}

@@ -1,0 +1,249 @@
+.page {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 14px;
+}
+
+.loadingPage,
+.errorPage {
+  display: grid;
+  gap: 18px;
+}
+
+.backLink,
+.backButton {
+  width: fit-content;
+  color: #6f604f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gallery,
+.heroCard,
+.panel,
+.heroSkeleton,
+.panelSkeleton {
+  border-radius: 28px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+}
+
+.gallery {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 16px 34px rgba(60, 44, 26, 0.08);
+}
+
+.coverFrame {
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 1;
+}
+
+.coverFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaRail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+}
+
+.mediaThumb {
+  display: grid;
+  gap: 6px;
+}
+
+.mediaThumb img {
+  width: 100%;
+  height: 94px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.mediaThumb span {
+  color: #7a6a59;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.heroCard,
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.heroTop,
+.panelHeader,
+.metricRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.typePill {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 117, 63, 0.12);
+  color: #bd552f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.heroCard h1,
+.heroCard strong,
+.heroCard p,
+.panelHeader h2,
+.panelHeader span {
+  margin: 0;
+}
+
+.bodyCopy {
+  color: #4e4035;
+  line-height: 1.7;
+}
+
+.authorCard {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 247, 241, 0.88);
+  text-align: left;
+}
+
+.authorCard img {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.authorCard strong,
+.authorCard p {
+  margin: 0;
+}
+
+.topicWrap,
+.merchantList,
+.commentList,
+.relatedGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.commentComposer {
+  display: grid;
+  gap: 12px;
+}
+
+.commentComposer textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 251, 247, 0.94);
+  color: #2a211d;
+}
+
+.topicWrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.topicWrap span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 237, 224, 0.88);
+  color: #8d522f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.linkCard,
+.commentCard,
+.relatedCard {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 250, 245, 0.88);
+  color: #2a211d;
+  text-align: left;
+}
+
+.commentHead {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.commentHead img {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.commentHead strong,
+.commentHead span,
+.commentCard p,
+.linkCard strong,
+.linkCard span {
+  margin: 0;
+}
+
+.relatedCard {
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+}
+
+.relatedCard img {
+  width: 90px;
+  height: 90px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.relatedCard span,
+.relatedCard h3,
+.relatedCard p {
+  margin: 0;
+}
+
+.actionBar {
+  position: sticky;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.secondaryAction {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #2b221d;
+  font-weight: 700;
+}
+
+.heroSkeleton,
+.panelSkeleton {
+  min-height: 160px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.4), rgba(255, 246, 237, 0.82), rgba(255, 255, 255, 0.4));
+}

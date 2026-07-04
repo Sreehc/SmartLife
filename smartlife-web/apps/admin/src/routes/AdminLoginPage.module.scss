@@ -1,0 +1,91 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 160, 96, 0.3), transparent 45%),
+    linear-gradient(180deg, #fff8ef 0%, #f7f1e7 100%);
+}
+
+.card {
+  width: min(100%, 420px);
+  display: grid;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 24px 48px rgba(60, 44, 26, 0.12);
+}
+
+.card p,
+.card h1,
+.card small,
+.card span {
+  margin: 0;
+}
+
+.card p,
+.card small,
+.card span {
+  color: #6f6154;
+}
+
+.card h1 {
+  color: #1f1a17;
+}
+
+.modeSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.modeButton,
+.modeButtonActive {
+  border-radius: 18px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modeButton {
+  border: 1px solid rgba(31, 26, 23, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  color: #6f6154;
+}
+
+.modeButtonActive {
+  border: 1px solid #ff6a3d;
+  background: rgba(255, 106, 61, 0.12);
+  color: #d84d1e;
+}
+
+.card label {
+  display: grid;
+  gap: 8px;
+}
+
+.card input {
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 26, 23, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  font: inherit;
+}
+
+.codeRow {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 12px;
+}
+
+.codeRow button {
+  border: 0;
+  border-radius: 18px;
+  background: #1f1a17;
+  color: #fff7ef;
+  font-weight: 700;
+}

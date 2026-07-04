@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/smartlife_local?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: root
+    password: root
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  mail:
+    host: smtp.example.com
+    port: 587
+    username: your-account@example.com
+    password: your-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+smartlife:
+  jwt:
+    secret: replace-with-local-secret
+    refresh-expire-seconds: 604800
+  auth:
+    dev-debug-code-enabled: true
+  mail:
+    enabled: false
+    from: your-account@example.com
+  location:
+    default-city-code: SH
+  media:
+    public-root: backend/storage/public
+    public-url-prefix: /media
+  flashsale:
+    queue-name: flashsale.order.create.queue
+    exchange: flashsale.order.exchange
+    routing-key: flashsale.order.create
+    task-expire-seconds: 900
+    consumer-enabled: true
+  admin:
+    default-admin-email: user1@smartlife.local

@@ -1,0 +1,17 @@
+@use '@smartlife/ui/styles';
+
+:root {
+  color: var(--sl-color-text-primary);
+  background: var(--sl-color-surface-page);
+  font-family: 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}

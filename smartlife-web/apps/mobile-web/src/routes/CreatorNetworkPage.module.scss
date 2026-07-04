@@ -1,0 +1,80 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #6f604f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tabRow {
+  display: flex;
+  gap: 10px;
+}
+
+.tabButton {
+  padding: 10px 16px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #655746;
+  font-weight: 700;
+}
+
+.tabButtonActive {
+  background: #1f1a17;
+  color: #fff8ef;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.listCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 255, 255, 0.82);
+  color: #2b221d;
+  text-align: left;
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.profileLink {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  color: inherit;
+  text-align: left;
+}
+
+.profileLink img {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.profileLink strong,
+.profileLink p,
+.profileLink span {
+  margin: 0;
+}
+
+.followButton {
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 245, 235, 0.9);
+  color: #7d4d31;
+  font-weight: 700;
+}

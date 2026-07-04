@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "allowJs": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@smartlife/api": ["packages/api/src/index.ts"],
+      "@smartlife/types": ["packages/types/src/index.ts"],
+      "@smartlife/ui": ["packages/ui/src/index.ts"],
+      "@smartlife/utils": ["packages/utils/src/index.ts"]
+    }
+  },
+  "include": ["vite-env.d.ts"]
+}

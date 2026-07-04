@@ -1,0 +1,25 @@
+{
+  "name": "@smartlife/mobile-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc -b",
+    "test": "echo \"No tests configured for @smartlife/mobile-web\""
+  },
+  "dependencies": {
+    "@smartlife/api": "workspace:*",
+    "@smartlife/types": "workspace:*",
+    "@smartlife/ui": "workspace:*",
+    "@smartlife/utils": "workspace:*",
+    "@tanstack/react-query": "^5.75.7",
+    "axios": "^1.9.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "zustand": "^5.0.4"
+  }
+}

@@ -1,0 +1,169 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #6f604f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero,
+.panel,
+.heroSkeleton,
+.panelSkeleton {
+  border-radius: 28px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+}
+
+.hero {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  color: #fff8ef;
+  background:
+    linear-gradient(145deg, rgba(35, 26, 20, 0.9), rgba(94, 69, 53, 0.78));
+  background-size: cover;
+  background-position: center;
+}
+
+.heroHeader {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.heroHeader img {
+  width: 86px;
+  height: 86px;
+  border-radius: 28px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 248, 239, 0.18);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: rgba(255, 248, 239, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.heroHeader h1,
+.heroHeader p {
+  margin: 0;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statGrid > div,
+.statGrid > button {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  text-align: left;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badgeRow span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelHeader h2,
+.panelHeader span {
+  margin: 0;
+}
+
+.contentGrid,
+.linkList {
+  display: grid;
+  gap: 12px;
+}
+
+.contentCard,
+.linkCard {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 250, 245, 0.88);
+  color: #2a211d;
+  text-align: left;
+}
+
+.contentCard {
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+}
+
+.contentCard img {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.contentCard span,
+.contentCard h3,
+.linkCard strong,
+.linkCard span {
+  margin: 0;
+}
+
+.actionBar {
+  position: sticky;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+}
+
+.secondaryAction {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #2b221d;
+  font-weight: 700;
+}
+
+.heroSkeleton,
+.panelSkeleton {
+  min-height: 160px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.4), rgba(255, 246, 237, 0.82), rgba(255, 255, 255, 0.4));
+}

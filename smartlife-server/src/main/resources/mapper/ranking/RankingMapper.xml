@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.ranking.mapper.RankingMapper">
+
+    <select id="findTopByCityId" resultType="com.smartlife.modules.home.dto.RankingCardResponse">
+        select
+            rb.id,
+            rb.title,
+            rb.description as summary,
+            m.id as merchantId,
+            m.name as merchantName,
+            rb.board_type as boardType
+        from ranking_board rb
+        left join ranking_board_item rbi on rbi.board_id = rb.id and rbi.rank_no = 1
+        left join merchant m on m.id = rbi.merchant_id
+        where rb.city_id = #{cityId}
+          and rb.status = 'PUBLISHED'
+        order by rb.id asc
+        limit 2
+    </select>
+
+    <select id="findById" resultType="com.smartlife.modules.home.dto.RankingCardResponse">
+        select
+            rb.id,
+            rb.title,
+            rb.description as summary,
+            m.id as merchantId,
+            m.name as merchantName,
+            rb.board_type as boardType
+        from ranking_board rb
+        left join ranking_board_item rbi on rbi.board_id = rb.id and rbi.rank_no = 1
+        left join merchant m on m.id = rbi.merchant_id
+        where rb.id = #{boardId}
+        limit 1
+    </select>
+
+    <select id="findBoards" resultType="com.smartlife.modules.ranking.dto.RankingBoardRecord">
+        select
+            rb.id,
+            rb.board_type as boardType,
+            rb.title,
+            rb.description as summary,
+            rb.city_id as cityId,
+            rb.category_id as categoryId,
+            min(case when rbi.rank_no = 1 then m.id end) as topMerchantId,
+            min(case when rbi.rank_no = 1 then m.name end) as topMerchantName
+        from ranking_board rb
+        left join ranking_board_item rbi on rbi.board_id = rb.id
+        left join merchant m on m.id = rbi.merchant_id
+        where rb.status = 'PUBLISHED'
+          and (#{cityId} is null or rb.city_id = #{cityId})
+          and (#{boardType} is null or #{boardType} = '' or rb.board_type = #{boardType})
+        group by rb.id, rb.board_type, rb.title, rb.description, rb.city_id, rb.category_id
+        order by rb.publish_time desc, rb.id desc
+    </select>
+
+    <select id="findBoardRecordById" resultType="com.smartlife.modules.ranking.dto.RankingBoardRecord">
+        select
+            rb.id,
+            rb.board_type as boardType,
+            rb.title,
+            rb.description as summary,
+            rb.city_id as cityId,
+            rb.category_id as categoryId,
+            min(case when rbi.rank_no = 1 then m.id end) as topMerchantId,
+            min(case when rbi.rank_no = 1 then m.name end) as topMerchantName
+        from ranking_board rb
+        left join ranking_board_item rbi on rbi.board_id = rb.id
+        left join merchant m on m.id = rbi.merchant_id
+        where rb.id = #{boardId}
+        group by rb.id, rb.board_type, rb.title, rb.description, rb.city_id, rb.category_id
+        limit 1
+    </select>
+
+    <select id="findBoardMerchants" resultType="com.smartlife.modules.ranking.dto.RankingMerchantRecord">
+        select
+            rbi.merchant_id as merchantId,
+            m.name as merchantName,
+            rbi.rank_no as rankNo,
+            rbi.score,
+            rbi.reason
+        from ranking_board_item rbi
+        join merchant m on m.id = rbi.merchant_id
+        where rbi.board_id = #{boardId}
+        order by rbi.rank_no asc, rbi.id asc
+    </select>
+
+    <select id="findTopGuideIdsByBoardId" resultType="long">
+        select ranked.id
+        from (
+            select
+                p.id,
+                max(p.published_at) as publishedAt
+            from ranking_board_item rbi
+            join post_merchant_rel rel on rel.merchant_id = rbi.merchant_id
+            join post p on p.id = rel.post_id and p.post_type = 'GUIDE' and p.status = 'PUBLISHED'
+            where rbi.board_id = #{boardId}
+            group by p.id
+        ) ranked
+        order by ranked.publishedAt desc, ranked.id desc
+        limit 4
+    </select>
+</mapper>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.order.mapper.OrderMapper">
+
+    <resultMap id="OrderMap" type="com.smartlife.modules.order.entity.OrderEntity">
+        <id property="id" column="id"/>
+        <result property="orderNo" column="order_no"/>
+        <result property="userId" column="user_id"/>
+        <result property="merchantId" column="merchant_id"/>
+        <result property="couponId" column="coupon_id"/>
+        <result property="claimId" column="claim_id"/>
+        <result property="sourceType" column="source_type"/>
+        <result property="status" column="status"/>
+        <result property="payAmount" column="pay_amount"/>
+        <result property="payTime" column="pay_time"/>
+        <result property="verifyCode" column="verify_code"/>
+        <result property="verifiedAt" column="verified_at"/>
+        <result property="refundReason" column="refund_reason"/>
+        <result property="afterSaleStatus" column="after_sale_status"/>
+        <result property="afterSaleReason" column="after_sale_reason"/>
+        <result property="afterSaleAppliedAt" column="after_sale_applied_at"/>
+        <result property="afterSaleHandledAt" column="after_sale_handled_at"/>
+    </resultMap>
+
+    <insert id="insertOrder" parameterType="com.smartlife.modules.order.entity.OrderEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into orders (
+            order_no,
+            user_id,
+            merchant_id,
+            coupon_id,
+            claim_id,
+            source_type,
+            status,
+            pay_amount,
+            pay_time,
+            verify_code,
+            verified_at,
+            refund_reason,
+            after_sale_status,
+            after_sale_reason,
+            after_sale_applied_at,
+            after_sale_handled_at
+        ) values (
+            #{orderNo},
+            #{userId},
+            #{merchantId},
+            #{couponId},
+            #{claimId},
+            #{sourceType},
+            #{status},
+            #{payAmount},
+            #{payTime},
+            #{verifyCode},
+            #{verifiedAt},
+            #{refundReason},
+            #{afterSaleStatus},
+            #{afterSaleReason},
+            #{afterSaleAppliedAt},
+            #{afterSaleHandledAt}
+        )
+    </insert>
+
+    <insert id="insertOrderItem" parameterType="com.smartlife.modules.order.entity.OrderItemEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into order_item (
+            order_id,
+            coupon_snapshot_title,
+            origin_price,
+            sale_price,
+            quantity
+        ) values (
+            #{orderId},
+            #{couponSnapshotTitle},
+            #{originPrice},
+            #{salePrice},
+            #{quantity}
+        )
+    </insert>
+
+    <select id="findById" resultMap="OrderMap">
+        select *
+        from orders
+        where id = #{orderId}
+        limit 1
+    </select>
+
+    <resultMap id="OrderRecordMap" type="com.smartlife.modules.order.dto.OrderRecord">
+        <constructor>
+            <idArg column="id" javaType="java.lang.Long"/>
+            <arg column="order_no" javaType="java.lang.String"/>
+            <arg column="user_id" javaType="java.lang.Long"/>
+            <arg column="merchant_id" javaType="java.lang.Long"/>
+            <arg column="coupon_id" javaType="java.lang.Long"/>
+            <arg column="claim_id" javaType="java.lang.Long"/>
+            <arg column="source_type" javaType="java.lang.String"/>
+            <arg column="status" javaType="java.lang.String"/>
+            <arg column="pay_amount" javaType="double"/>
+            <arg column="pay_time" javaType="java.time.LocalDateTime"/>
+            <arg column="verify_code" javaType="java.lang.String"/>
+            <arg column="verified_at" javaType="java.time.LocalDateTime"/>
+            <arg column="refund_reason" javaType="java.lang.String"/>
+            <arg column="after_sale_status" javaType="java.lang.String"/>
+            <arg column="after_sale_reason" javaType="java.lang.String"/>
+            <arg column="after_sale_applied_at" javaType="java.time.LocalDateTime"/>
+            <arg column="after_sale_handled_at" javaType="java.time.LocalDateTime"/>
+        </constructor>
+    </resultMap>
+
+    <select id="findRecordByOrderNo" resultMap="OrderRecordMap">
+        select *
+        from orders
+        where order_no = #{orderNo}
+        limit 1
+    </select>
+
+    <select id="findRecordByClaimId" resultMap="OrderRecordMap">
+        select *
+        from orders
+        where claim_id = #{claimId}
+        order by id desc
+        limit 1
+    </select>
+
+    <select id="findRecordByVerifyCode" resultMap="OrderRecordMap">
+        select *
+        from orders
+        where verify_code = #{verifyCode}
+        limit 1
+    </select>
+
+    <select id="findRecordsByUserId" resultMap="OrderRecordMap">
+        select *
+        from orders
+        where user_id = #{userId}
+          <if test="status != null and status != ''">
+              and status = #{status}
+          </if>
+        order by id desc
+    </select>
+
+    <update id="markPaid">
+        update orders
+        set status = 'PAID',
+            pay_time = #{payTime},
+            verify_code = #{verifyCode}
+        where order_no = #{orderNo}
+          and status = 'PENDING_PAYMENT'
+    </update>
+
+    <update id="markVerified">
+        update orders
+        set status = 'VERIFIED',
+            verified_at = #{verifiedAt}
+        where order_no = #{orderNo}
+          and status = 'PAID'
+          and verified_at is null
+    </update>
+
+    <update id="cancel">
+        update orders
+        set status = 'CANCELLED'
+        where order_no = #{orderNo}
+          and status = 'PENDING_PAYMENT'
+    </update>
+
+    <update id="applyAfterSale">
+        update orders
+        set after_sale_status = 'REFUND_PENDING',
+            after_sale_reason = #{reason},
+            after_sale_applied_at = #{appliedAt}
+        where order_no = #{orderNo}
+          and status = 'PAID'
+          and verified_at is null
+          and after_sale_status is null
+    </update>
+</mapper>

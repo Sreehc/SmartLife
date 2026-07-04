@@ -1,0 +1,14 @@
+{
+  "name": "@smartlife/types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc -b",
+    "test": "echo \"No tests configured for @smartlife/types\""
+  }
+}

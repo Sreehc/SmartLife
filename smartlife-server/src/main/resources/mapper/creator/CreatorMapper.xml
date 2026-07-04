@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.creator.mapper.CreatorMapper">
+
+    <select id="findProfileByUserId" resultType="com.smartlife.modules.creator.dto.CreatorProfileRecord">
+        select
+            u.id as userId,
+            u.nickname,
+            u.avatar,
+            coalesce(cp.bio, '') as bio,
+            cp.background_image as backgroundImage,
+            coalesce(cp.level, 1) as level,
+            coalesce(cp.growth_value, 0) as growthValue,
+            coalesce(cp.fans_count, 0) as fansCount,
+            coalesce(cp.follow_count, 0) as followCount,
+            coalesce(cp.like_received_count, 0) as likeReceivedCount,
+            cp.taste_profile_summary as tasteProfileSummary
+        from user u
+        left join creator_profile cp on cp.user_id = u.id
+        where u.id = #{userId}
+        limit 1
+    </select>
+
+    <select id="findBadgesByUserId" resultType="com.smartlife.modules.creator.dto.BadgeInfoResponse">
+        select
+            bd.id,
+            bd.name,
+            bd.badge_type as badgeType,
+            bd.description
+        from user_badge ub
+        join badge_definition bd on bd.id = ub.badge_id
+        where ub.user_id = #{userId}
+        order by ub.awarded_at desc, bd.id asc
+    </select>
+
+    <select id="findFollow" resultType="com.smartlife.modules.creator.entity.UserFollowEntity">
+        select id, user_id as userId, followed_user_id as followedUserId, created_at as createdAt
+        from user_follow
+        where user_id = #{userId}
+          and followed_user_id = #{followedUserId}
+        limit 1
+    </select>
+
+    <insert id="insertFollow" parameterType="com.smartlife.modules.creator.entity.UserFollowEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into user_follow (user_id, followed_user_id, created_at)
+        values (#{userId}, #{followedUserId}, now())
+    </insert>
+
+    <delete id="deleteFollow">
+        delete from user_follow
+        where id = #{id}
+    </delete>
+
+    <update id="updateFansCount">
+        update creator_profile
+        set fans_count = greatest(fans_count + #{delta}, 0)
+        where user_id = #{userId}
+    </update>
+
+    <update id="updateFollowCount">
+        update creator_profile
+        set follow_count = greatest(follow_count + #{delta}, 0)
+        where user_id = #{userId}
+    </update>
+
+    <update id="updateLikeReceivedCount">
+        update creator_profile
+        set like_received_count = greatest(like_received_count + #{delta}, 0)
+        where user_id = #{userId}
+    </update>
+
+    <insert id="ensureProfile">
+        insert into creator_profile (
+            user_id,
+            bio,
+            background_image,
+            level,
+            growth_value,
+            fans_count,
+            follow_count,
+            like_received_count,
+            footprint_stats,
+            taste_profile_summary
+        )
+        values (
+            #{userId},
+            '',
+            null,
+            1,
+            0,
+            0,
+            0,
+            0,
+            null,
+            ''
+        )
+        on duplicate key update user_id = values(user_id)
+    </insert>
+
+    <select id="findFollows" resultType="com.smartlife.modules.creator.dto.CreatorNetworkItemResponse">
+        select
+            u.id as userId,
+            u.nickname,
+            u.avatar,
+            coalesce(cp.bio, '') as bio,
+            coalesce(cp.level, 1) as level,
+            coalesce(cp.fans_count, 0) as fansCount,
+            coalesce(cp.follow_count, 0) as followCount,
+            case
+                when #{viewerUserId} is null then false
+                when exists (
+                    select 1 from user_follow uf2
+                    where uf2.user_id = #{viewerUserId}
+                      and uf2.followed_user_id = u.id
+                ) then true
+                else false
+            end as isFollowing
+        from user_follow uf
+        join user u on u.id = uf.followed_user_id
+        left join creator_profile cp on cp.user_id = u.id
+        where uf.user_id = #{userId}
+        order by uf.created_at desc
+    </select>
+
+    <select id="findFans" resultType="com.smartlife.modules.creator.dto.CreatorNetworkItemResponse">
+        select
+            u.id as userId,
+            u.nickname,
+            u.avatar,
+            coalesce(cp.bio, '') as bio,
+            coalesce(cp.level, 1) as level,
+            coalesce(cp.fans_count, 0) as fansCount,
+            coalesce(cp.follow_count, 0) as followCount,
+            case
+                when #{viewerUserId} is null then false
+                when exists (
+                    select 1 from user_follow uf2
+                    where uf2.user_id = #{viewerUserId}
+                      and uf2.followed_user_id = u.id
+                ) then true
+                else false
+            end as isFollowing
+        from user_follow uf
+        join user u on u.id = uf.user_id
+        left join creator_profile cp on cp.user_id = u.id
+        where uf.followed_user_id = #{userId}
+        order by uf.created_at desc
+    </select>
+</mapper>

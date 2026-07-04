@@ -1,0 +1,40 @@
+.form {
+  display: grid;
+  gap: var(--sl-space-4);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: var(--sl-color-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inlineRow {
+  display: grid;
+  gap: var(--sl-space-4);
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--sl-color-border-soft);
+  border-radius: var(--sl-radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--sl-color-text-primary);
+  font-size: 14px;
+}
+
+.info {
+  margin: 0;
+  color: var(--sl-color-brand);
+  font-size: 13px;
+}
+
+.error {
+  margin: 0;
+  color: #d92d20;
+  font-size: 13px;
+}

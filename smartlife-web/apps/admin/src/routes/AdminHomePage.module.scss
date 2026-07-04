@@ -1,0 +1,181 @@
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.workspaceCard,
+.formCard,
+.tableCard,
+.infoCard {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 30px rgba(53, 40, 25, 0.08);
+}
+
+.workspaceCard,
+.infoCard {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+
+.workspaceCard h3,
+.workspaceCard p,
+.infoCard p,
+.infoCard strong,
+.formFootnote {
+  margin: 0;
+}
+
+.formCard {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.formGrid label,
+.textareaField,
+.auditToolbar {
+  display: grid;
+  gap: 8px;
+}
+
+.formGrid span,
+.textareaField span {
+  color: #6f6154;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.formGrid input,
+.formGrid select,
+.textareaField textarea,
+.auditToolbar input,
+.auditToolbar select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(31, 26, 23, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+}
+
+.textareaField textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.tableCard {
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(31, 26, 23, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: #6f6154;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.table td strong,
+.table td p,
+.table td span,
+.infoCard span {
+  display: block;
+  margin: 0;
+}
+
+.listGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.infoCard header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 106, 61, 0.12);
+  color: #d84d1e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inlineButtons,
+.actionRow,
+.auditToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inlineButtons button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #1f1a17;
+  color: #fff7ef;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.switchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.switchItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 248, 239, 0.75);
+}
+
+.formFootnote {
+  color: #8b7a69;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

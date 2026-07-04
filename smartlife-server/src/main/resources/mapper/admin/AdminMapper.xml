@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.admin.mapper.AdminMapper">
+
+    <resultMap id="AdminOperatorMap" type="com.smartlife.modules.admin.entity.AdminOperatorEntity">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="roleCode" column="role_code"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findActiveAdminByUserId" resultMap="AdminOperatorMap">
+        select
+            1 as id,
+            u.id as user_id,
+            'ADMIN' as role_code,
+            'ACTIVE' as status,
+            u.created_at
+        from user u
+        where u.id = #{userId}
+          and u.email = 'user1@smartlife.local'
+          and u.status = 'ACTIVE'
+        limit 1
+    </select>
+
+    <select id="findUsers" resultType="com.smartlife.modules.admin.dto.AdminUserItemResponse">
+        select
+            u.id as userId,
+            u.nickname,
+            u.email,
+            u.status,
+            cp.level,
+            cp.growth_value as growthValue
+        from user u
+        left join creator_profile cp on cp.user_id = u.id
+        order by u.id asc
+    </select>
+
+    <select id="findCoupons" resultType="com.smartlife.modules.admin.dto.AdminCouponItemResponse">
+        select
+            c.id as couponId,
+            c.merchant_id as merchantId,
+            m.name as merchantName,
+            c.title,
+            c.coupon_type as couponType,
+            c.status,
+            c.sale_price as salePrice,
+            coalesce(cs.available_stock, 0) as availableStock,
+            date_format(c.start_time, '%Y-%m-%d %H:%i:%s') as startTime,
+            date_format(c.end_time, '%Y-%m-%d %H:%i:%s') as endTime
+        from coupon c
+        join merchant m on m.id = c.merchant_id
+        left join coupon_stock cs on cs.coupon_id = c.id
+        order by c.id asc
+    </select>
+
+    <update id="updateCouponStatus">
+        update coupon
+        set status = #{status}
+        where id = #{couponId}
+    </update>
+
+    <select id="findReviews" resultType="com.smartlife.modules.admin.dto.AdminReviewAuditItemResponse">
+        select
+            r.id as reviewId,
+            m.name as merchantName,
+            u.nickname as userNickname,
+            r.score,
+            r.content,
+            r.status,
+            date_format(r.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from review r
+        join merchant m on m.id = r.merchant_id
+        join user u on u.id = r.user_id
+        order by r.created_at desc
+    </select>
+
+    <update id="updateReviewStatus">
+        update review
+        set status = #{status}
+        where id = #{reviewId}
+    </update>
+
+    <select id="findPostsForAudit" resultType="com.smartlife.modules.admin.dto.AdminPostReviewItemResponse">
+        select
+            p.id as postId,
+            p.post_type as postType,
+            p.title,
+            u.nickname as authorName,
+            max(m.name) as merchantName,
+            p.status,
+            date_format(p.published_at, '%Y-%m-%d %H:%i:%s') as publishedAt
+        from post p
+        join user u on u.id = p.author_id
+        left join post_merchant_rel rel on rel.post_id = p.id
+        left join merchant m on m.id = rel.merchant_id
+        group by p.id, p.post_type, p.title, u.nickname, p.status, p.published_at
+        order by p.id desc
+    </select>
+
+    <update id="updatePostStatus">
+        update post
+        set status = #{status}
+        where id = #{postId}
+    </update>
+
+    <select id="findRankings" resultType="com.smartlife.modules.admin.dto.AdminRankingConfigItemResponse">
+        select
+            rb.id as boardId,
+            rb.board_type as boardType,
+            rb.title,
+            rb.description as summary,
+            rb.status,
+            max(case when rbi.rank_no = 1 then m.name end) as topMerchantName
+        from ranking_board rb
+        left join ranking_board_item rbi on rbi.board_id = rb.id
+        left join merchant m on m.id = rbi.merchant_id
+        group by rb.id, rb.board_type, rb.title, rb.description, rb.status
+        order by rb.id asc
+    </select>
+
+    <update id="updateRanking">
+        update ranking_board
+        set title = #{title},
+            description = #{summary},
+            status = #{status}
+        where id = #{boardId}
+    </update>
+
+    <resultMap id="GrowthConfigMap" type="com.smartlife.modules.admin.entity.AdminGrowthConfigEntity">
+        <id property="id" column="id"/>
+        <result property="publishNoteGrowth" column="publish_note_growth"/>
+        <result property="publishGuideGrowth" column="publish_guide_growth"/>
+        <result property="checkinGrowth" column="checkin_growth"/>
+        <result property="contentLikedGrowth" column="content_liked_growth"/>
+        <result property="contentFavoritedGrowth" column="content_favorited_growth"/>
+        <result property="badgeRuleSummary" column="badge_rule_summary"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findGrowthConfig" resultMap="GrowthConfigMap">
+        select *
+        from admin_growth_config
+        where id = 1
+        limit 1
+    </select>
+
+    <update id="updateGrowthConfig" parameterType="com.smartlife.modules.admin.entity.AdminGrowthConfigEntity">
+        update admin_growth_config
+        set publish_note_growth = #{publishNoteGrowth},
+            publish_guide_growth = #{publishGuideGrowth},
+            checkin_growth = #{checkinGrowth},
+            content_liked_growth = #{contentLikedGrowth},
+            content_favorited_growth = #{contentFavoritedGrowth},
+            badge_rule_summary = #{badgeRuleSummary},
+            updated_by = #{updatedBy}
+        where id = #{id}
+    </update>
+
+    <resultMap id="ChatConfigMap" type="com.smartlife.modules.admin.entity.AdminChatConfigEntity">
+        <id property="id" column="id"/>
+        <result property="faqText" column="faq_text"/>
+        <result property="sensitiveWords" column="sensitive_words"/>
+        <result property="toolSwitches" column="tool_switches"/>
+        <result property="humanTransferEnabled" column="human_transfer_enabled"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findChatConfig" resultMap="ChatConfigMap">
+        select *
+        from admin_chat_config
+        where id = 1
+        limit 1
+    </select>
+
+    <update id="updateChatConfig" parameterType="com.smartlife.modules.admin.entity.AdminChatConfigEntity">
+        update admin_chat_config
+        set faq_text = #{faqText},
+            sensitive_words = #{sensitiveWords},
+            tool_switches = #{toolSwitches},
+            human_transfer_enabled = #{humanTransferEnabled},
+            updated_by = #{updatedBy}
+        where id = #{id}
+    </update>
+</mapper>

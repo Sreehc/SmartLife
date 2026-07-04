@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.merchant.mapper.MerchantMapper">
+
+    <resultMap id="MerchantCardMap" type="com.smartlife.modules.merchant.dto.MerchantCardResponse">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="cover" column="cover"/>
+        <result property="rating" column="rating"/>
+        <result property="saleCount" column="saleCount"/>
+        <result property="avgPrice" column="avgPrice"/>
+        <result property="distanceText" column="distanceText"/>
+        <result property="couponBrief" column="couponBrief"/>
+        <collection property="tags" column="id" ofType="string" select="findTagsByMerchantId"/>
+    </resultMap>
+
+    <resultMap id="MerchantReviewMap" type="com.smartlife.modules.merchant.dto.MerchantReviewResponse">
+        <id property="id" column="id"/>
+        <result property="userNickname" column="userNickname"/>
+        <result property="score" column="score"/>
+        <result property="content" column="content"/>
+        <result property="createdAt" column="createdAt"/>
+        <collection property="images" column="id" ofType="string" select="findReviewImagesByReviewId"/>
+    </resultMap>
+
+    <select id="search" resultMap="MerchantCardMap">
+        select
+            m.id,
+            m.name,
+            concat('https://images.smartlife.local/merchant/', m.id, '/cover.jpg') as cover,
+            m.rating,
+            m.sale_count as saleCount,
+            m.avg_price as avgPrice,
+            concat(round((m.id % 4) * 0.6 + 0.8, 1), 'km') as distanceText,
+            coalesce(max(cp.title), '限时优惠') as couponBrief
+        from merchant m
+        join district d on d.id = m.district_id
+        join city ci on ci.id = d.city_id
+        left join coupon cp on cp.merchant_id = m.id and cp.status in ('ONGOING', 'NOT_STARTED')
+        where (#{keyword} is null or m.name like concat('%', #{keyword}, '%'))
+          and (#{cityId} is null or ci.id = #{cityId})
+          and (#{districtId} is null or m.district_id = #{districtId})
+          and (#{categoryId} is null or m.category_id = #{categoryId})
+          and (
+              #{priceRange} is null
+              or #{priceRange} = ''
+              or (#{priceRange} = '0-50' and m.avg_price &lt;= 50)
+              or (#{priceRange} = '50-100' and m.avg_price &gt; 50 and m.avg_price &lt;= 100)
+              or (#{priceRange} = '100-200' and m.avg_price &gt; 100 and m.avg_price &lt;= 200)
+              or (#{priceRange} = '200+' and m.avg_price &gt; 200)
+          )
+        group by m.id, m.name, m.rating, m.sale_count, m.avg_price
+        order by
+          case when #{sort} = 'distance' then d.id end asc,
+          case when #{sort} = 'rating' then m.rating end desc,
+          case when #{sort} = 'price' then m.avg_price end asc,
+          case when #{sort} = 'recommend' then m.sale_count end desc,
+          m.rating desc
+        limit #{limit} offset #{offset}
+    </select>
+
+    <select id="findCardById" resultMap="MerchantCardMap">
+        select
+            m.id,
+            m.name,
+            concat('https://images.smartlife.local/merchant/', m.id, '/cover.jpg') as cover,
+            m.rating,
+            m.sale_count as saleCount,
+            m.avg_price as avgPrice,
+            concat(round((m.id % 4) * 0.6 + 0.8, 1), 'km') as distanceText,
+            coalesce(max(c.title), '限时优惠') as couponBrief
+        from merchant m
+        left join coupon c on c.merchant_id = m.id and c.status in ('ONGOING', 'NOT_STARTED')
+        where m.id = #{merchantId}
+        group by m.id, m.name, m.rating, m.sale_count, m.avg_price
+        limit 1
+    </select>
+
+    <select id="findDetailBaseById" resultType="com.smartlife.modules.merchant.dto.MerchantDetailBaseData">
+        select
+            m.id,
+            m.name,
+            concat('https://images.smartlife.local/merchant/', m.id, '/cover.jpg') as cover,
+            m.rating,
+            m.sale_count as saleCount,
+            m.avg_price as avgPrice,
+            concat(round((m.id % 4) * 0.6 + 0.8, 1), 'km') as distanceText,
+            case when m.status = 'OPEN' then '营业中' else '暂停营业' end as businessStatus,
+            m.address
+        from merchant m
+        where m.id = #{merchantId}
+        limit 1
+    </select>
+
+    <select id="findSimilarByMerchantId" resultMap="MerchantCardMap">
+        select
+            m2.id,
+            m2.name,
+            concat('https://images.smartlife.local/merchant/', m2.id, '/cover.jpg') as cover,
+            m2.rating,
+            m2.sale_count as saleCount,
+            m2.avg_price as avgPrice,
+            concat(round((m2.id % 4) * 0.6 + 0.8, 1), 'km') as distanceText,
+            coalesce(max(c.title), '附近同类高分店') as couponBrief
+        from merchant source
+        join merchant m2 on m2.category_id = source.category_id and m2.id != source.id
+        left join coupon c on c.merchant_id = m2.id and c.status in ('ONGOING', 'NOT_STARTED')
+        where source.id = #{merchantId}
+        group by m2.id, m2.name, m2.rating, m2.sale_count, m2.avg_price
+        limit 4
+    </select>
+
+    <select id="findCardsByIds" resultMap="MerchantCardMap">
+        select
+            m.id,
+            m.name,
+            concat('https://images.smartlife.local/merchant/', m.id, '/cover.jpg') as cover,
+            m.rating,
+            m.sale_count as saleCount,
+            m.avg_price as avgPrice,
+            concat(round((m.id % 4) * 0.6 + 0.8, 1), 'km') as distanceText,
+            coalesce(max(c.title), '限时优惠') as couponBrief
+        from merchant m
+        left join coupon c on c.merchant_id = m.id and c.status in ('ONGOING', 'NOT_STARTED')
+        where m.id in
+        <foreach collection="merchantIds" item="merchantId" open="(" separator="," close=")">
+            #{merchantId}
+        </foreach>
+        group by m.id, m.name, m.rating, m.sale_count, m.avg_price
+        order by m.rating desc, m.id asc
+    </select>
+
+    <select id="findTagsByMerchantId" resultType="string">
+        select t.name
+        from merchant_tag_rel rel
+        join merchant_tag t on t.id = rel.tag_id
+        where rel.merchant_id = #{merchantId}
+        order by t.id asc
+    </select>
+
+    <select id="findCouponsByMerchantId" resultType="com.smartlife.modules.merchant.dto.CouponCardResponse">
+        select
+            c.id,
+            c.title,
+            c.coupon_type as couponType,
+            c.origin_price as originPrice,
+            c.sale_price as salePrice,
+            date_format(c.start_time, '%Y-%m-%d %H:%i:%s') as startTime,
+            date_format(c.end_time, '%Y-%m-%d %H:%i:%s') as endTime,
+            c.status,
+            cs.available_stock as availableStock
+        from coupon c
+        left join coupon_stock cs on cs.coupon_id = c.id
+        where c.merchant_id = #{merchantId}
+        order by c.start_time asc
+    </select>
+
+    <select id="findReviewsByMerchantId" resultMap="MerchantReviewMap">
+        select
+            r.id,
+            u.nickname as userNickname,
+            r.score,
+            r.content,
+            date_format(r.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from review r
+        join user u on u.id = r.user_id
+        where r.merchant_id = #{merchantId}
+        order by r.created_at desc
+        limit 6
+    </select>
+
+    <select id="findReviewImagesByReviewId" resultType="string">
+        select ri.image_url
+        from review_image ri
+        where ri.review_id = #{reviewId}
+        order by ri.sort_order asc, ri.id asc
+    </select>
+
+    <select id="findPois" resultType="com.smartlife.modules.map.dto.MapPoiResponse">
+        select
+            m.id as merchantId,
+            m.name,
+            m.rating as score,
+            m.latitude as lat,
+            m.longitude as lng,
+            concat('icon-', lower(mc.name)) as categoryIcon
+        from merchant m
+        join district d on d.id = m.district_id
+        join city c on c.id = d.city_id
+        join merchant_category mc on mc.id = m.category_id
+        where c.id = #{cityId}
+          and (#{category} is null or #{category} = '' or lower(mc.name) = lower(#{category}))
+        order by m.rating desc
+    </select>
+</mapper>

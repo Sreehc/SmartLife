@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.coupon.mapper.CouponMapper">
+
+    <select id="findByMerchantId" resultType="com.smartlife.modules.merchant.dto.CouponCardResponse">
+        select
+            c.id,
+            c.title,
+            c.coupon_type as couponType,
+            c.origin_price as originPrice,
+            c.sale_price as salePrice,
+            date_format(c.start_time, '%Y-%m-%d %H:%i:%s') as startTime,
+            date_format(c.end_time, '%Y-%m-%d %H:%i:%s') as endTime,
+            c.status,
+            coalesce(cs.available_stock, 0) as availableStock
+        from coupon c
+        left join coupon_stock cs on cs.coupon_id = c.id
+        where c.merchant_id = #{merchantId}
+        order by c.start_time asc, c.id asc
+    </select>
+
+    <select id="findDetailById" resultType="com.smartlife.modules.coupon.dto.CouponDetailResponse">
+        select
+            c.id,
+            c.merchant_id as merchantId,
+            c.title,
+            c.coupon_type as couponType,
+            c.origin_price as originPrice,
+            c.sale_price as salePrice,
+            date_format(c.start_time, '%Y-%m-%d %H:%i:%s') as startTime,
+            date_format(c.end_time, '%Y-%m-%d %H:%i:%s') as endTime,
+            c.status,
+            c.limit_per_user as limitPerUser,
+            c.description,
+            coalesce(cs.total_stock, 0) as totalStock,
+            coalesce(cs.available_stock, 0) as availableStock,
+            coalesce(cs.sold_stock, 0) as soldStock
+        from coupon c
+        left join coupon_stock cs on cs.coupon_id = c.id
+        where c.id = #{couponId}
+        limit 1
+    </select>
+
+    <select id="findFlashSaleCouponById" resultType="com.smartlife.modules.flashsale.dto.FlashSaleCouponRecord">
+        select
+            c.id as couponId,
+            c.merchant_id as merchantId,
+            c.title,
+            c.coupon_type as couponType,
+            c.status,
+            date_format(c.start_time, '%Y-%m-%d %H:%i:%s') as startTime,
+            date_format(c.end_time, '%Y-%m-%d %H:%i:%s') as endTime,
+            c.limit_per_user as limitPerUser,
+            c.origin_price as originPrice,
+            c.sale_price as salePrice,
+            coalesce(cs.total_stock, 0) as totalStock,
+            coalesce(cs.available_stock, 0) as availableStock,
+            coalesce(cs.sold_stock, 0) as soldStock
+        from coupon c
+        left join coupon_stock cs on cs.coupon_id = c.id
+        where c.id = #{couponId}
+        limit 1
+    </select>
+
+    <update id="decreaseStock">
+        update coupon_stock
+        set available_stock = available_stock - 1,
+            sold_stock = sold_stock + 1
+        where coupon_id = #{couponId}
+          and available_stock > 0
+    </update>
+
+    <update id="increaseStock">
+        update coupon_stock
+        set available_stock = available_stock + 1,
+            sold_stock = case when sold_stock > 0 then sold_stock - 1 else 0 end
+        where coupon_id = #{couponId}
+    </update>
+
+    <select id="countClaimsByCouponAndUser" resultType="int">
+        select count(1)
+        from user_coupon_claim
+        where coupon_id = #{couponId}
+          and user_id = #{userId}
+          and status in ('CLAIMED', 'USED')
+    </select>
+
+    <resultMap id="CouponClaimMap" type="com.smartlife.modules.coupon.entity.CouponClaimEntity">
+        <id property="id" column="id"/>
+        <result property="couponId" column="coupon_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="merchantId" column="merchant_id"/>
+        <result property="claimType" column="claim_type"/>
+        <result property="status" column="status"/>
+        <result property="claimedAt" column="claimed_at"/>
+        <result property="expireAt" column="expire_at"/>
+        <result property="usedAt" column="used_at"/>
+    </resultMap>
+
+    <select id="findClaimById" resultMap="CouponClaimMap">
+        select *
+        from user_coupon_claim
+        where id = #{claimId}
+        limit 1
+    </select>
+
+    <update id="updateClaimStatus">
+        update user_coupon_claim
+        set status = #{status},
+            used_at = case when #{status} = 'USED' then now() else used_at end
+        where id = #{claimId}
+          and status = #{expectedStatus}
+    </update>
+
+    <insert id="insertClaim" parameterType="com.smartlife.modules.coupon.entity.CouponClaimEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into user_coupon_claim (
+            coupon_id,
+            user_id,
+            merchant_id,
+            claim_type,
+            status,
+            expire_at,
+            used_at
+        ) values (
+            #{couponId},
+            #{userId},
+            #{merchantId},
+            #{claimType},
+            #{status},
+            #{expireAt},
+            #{usedAt}
+        )
+    </insert>
+</mapper>

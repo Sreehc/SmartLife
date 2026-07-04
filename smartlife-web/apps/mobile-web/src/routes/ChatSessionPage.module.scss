@@ -1,0 +1,189 @@
+.page {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #745f4c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.heroCard,
+.contextCard,
+.noticeBar,
+.messageBubble,
+.structuredCard,
+.heroSkeleton,
+.messageSkeleton {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 16px 36px rgba(60, 44, 26, 0.08);
+}
+
+.heroCard {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.eyebrow,
+.cardType {
+  margin: 0;
+  color: #c45d2f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroCard h1 {
+  margin: 0;
+  color: #201915;
+}
+
+.description {
+  margin: 0;
+  color: #6f5d4c;
+  line-height: 1.6;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.secondaryAction {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 248, 241, 0.92);
+  color: #2a211d;
+  font-weight: 700;
+  padding: 10px 16px;
+}
+
+.contextCard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px;
+}
+
+.contextItem {
+  display: grid;
+  gap: 6px;
+}
+
+.contextItem span {
+  color: #8a755f;
+  font-size: 12px;
+}
+
+.contextItem strong {
+  color: #201915;
+}
+
+.noticeBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 18px;
+  color: #5e4c3f;
+}
+
+.messageList {
+  display: grid;
+  gap: 12px;
+}
+
+.messageBubble {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.messageBubbleUser {
+  background: linear-gradient(140deg, rgba(255, 243, 230, 0.96), rgba(255, 255, 255, 0.88));
+}
+
+.messageBubbleAi {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.messageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.messageMeta strong {
+  color: #201915;
+}
+
+.messageMeta span {
+  color: #8a755f;
+  font-size: 12px;
+}
+
+.messageBubble p {
+  margin: 0;
+  color: #47382d;
+  line-height: 1.7;
+}
+
+.cardRail {
+  display: grid;
+  gap: 10px;
+}
+
+.structuredCard {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  background: rgba(255, 250, 245, 0.96);
+}
+
+.structuredCard strong,
+.structuredCard p {
+  margin: 0;
+}
+
+.structuredCard strong {
+  color: #201915;
+}
+
+.structuredCard p {
+  color: #6f5d4c;
+}
+
+.composer {
+  display: grid;
+  gap: 12px;
+}
+
+.composer textarea {
+  width: 100%;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #201915;
+  padding: 16px 18px;
+  resize: vertical;
+  min-height: 112px;
+}
+
+.heroSkeleton,
+.messageSkeleton {
+  min-height: 120px;
+  background: linear-gradient(120deg, rgba(239, 232, 222, 0.92), rgba(248, 242, 235, 0.96));
+}
+
+@media (max-width: 720px) {
+  .contextCard {
+    grid-template-columns: 1fr;
+  }
+}

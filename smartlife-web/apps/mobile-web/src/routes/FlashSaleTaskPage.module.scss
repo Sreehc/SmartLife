@@ -1,0 +1,41 @@
+.page {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 92px;
+}
+
+.waitCard {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 30px;
+  background: linear-gradient(160deg, rgba(35, 27, 23, 0.96), rgba(87, 67, 53, 0.92));
+  color: #fff7ed;
+}
+
+.waitCard p,
+.waitCard h1,
+.waitCard span {
+  margin: 0;
+}
+
+.actionBar {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+}
+
+.secondaryButton {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1f1a17;
+  font-weight: 700;
+}

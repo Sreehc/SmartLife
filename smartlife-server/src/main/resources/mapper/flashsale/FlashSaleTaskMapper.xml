@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.flashsale.mapper.FlashSaleTaskMapper">
+
+    <resultMap id="FlashSaleTaskMap" type="com.smartlife.modules.flashsale.entity.FlashSaleTaskEntity">
+        <id property="id" column="id"/>
+        <result property="taskNo" column="task_no"/>
+        <result property="couponId" column="coupon_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="merchantId" column="merchant_id"/>
+        <result property="status" column="status"/>
+        <result property="failureCode" column="failure_code"/>
+        <result property="failureMessage" column="failure_message"/>
+        <result property="orderId" column="order_id"/>
+        <result property="requestNo" column="request_no"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="orderNo" column="order_no"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.smartlife.modules.flashsale.entity.FlashSaleTaskEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into flash_sale_task (
+            task_no,
+            coupon_id,
+            user_id,
+            merchant_id,
+            status,
+            failure_code,
+            failure_message,
+            order_id,
+            request_no
+        ) values (
+            #{taskNo},
+            #{couponId},
+            #{userId},
+            #{merchantId},
+            #{status},
+            #{failureCode},
+            #{failureMessage},
+            #{orderId},
+            #{requestNo}
+        )
+    </insert>
+
+    <select id="findByTaskNo" resultMap="FlashSaleTaskMap">
+        select fst.*, o.order_no
+        from flash_sale_task fst
+        left join orders o on o.id = fst.order_id
+        where fst.task_no = #{taskNo}
+        limit 1
+    </select>
+
+    <select id="findByCouponAndUser" resultMap="FlashSaleTaskMap">
+        select fst.*, o.order_no
+        from flash_sale_task fst
+        left join orders o on o.id = fst.order_id
+        where fst.coupon_id = #{couponId}
+          and fst.user_id = #{userId}
+        limit 1
+    </select>
+
+    <update id="retryTask">
+        update flash_sale_task
+        set task_no = #{taskNo},
+            request_no = #{requestNo},
+            status = 'PROCESSING',
+            failure_code = null,
+            failure_message = null,
+            order_id = null
+        where id = #{id}
+    </update>
+
+    <update id="markSuccess">
+        update flash_sale_task
+        set status = 'SUCCESS',
+            order_id = #{orderId},
+            failure_code = null,
+            failure_message = null
+        where task_no = #{taskNo}
+    </update>
+
+    <update id="markFailed">
+        update flash_sale_task
+        set status = 'FAILED',
+            failure_code = #{failureCode},
+            failure_message = #{failureMessage}
+        where task_no = #{taskNo}
+    </update>
+</mapper>

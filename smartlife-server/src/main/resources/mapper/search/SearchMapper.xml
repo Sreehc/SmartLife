@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.search.mapper.SearchMapper">
+
+    <select id="suggest" resultType="com.smartlife.modules.search.dto.SearchSuggestItemResponse">
+        select 'MERCHANT' as type, m.name as keyword, m.id as merchantId, null as districtId, null as categoryId
+        from merchant m
+        where m.name like concat('%', #{keyword}, '%')
+        union all
+        select 'DISTRICT' as type, d.name as keyword, null as merchantId, d.id as districtId, null as categoryId
+        from district d
+        where d.name like concat('%', #{keyword}, '%')
+        union all
+        select 'CATEGORY' as type, mc.name as keyword, null as merchantId, null as districtId, mc.id as categoryId
+        from merchant_category mc
+        where mc.name like concat('%', #{keyword}, '%')
+        limit 8
+    </select>
+</mapper>

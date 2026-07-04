@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.merchantadmin.mapper.MerchantAdminMapper">
+
+    <resultMap id="MerchantOperatorMap" type="com.smartlife.modules.merchantadmin.dto.MerchantOperatorEntity">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="merchantId" column="merchant_id"/>
+        <result property="roleCode" column="role_code"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findActiveOperatorByUserId" resultMap="MerchantOperatorMap">
+        select *
+        from merchant_operator
+        where user_id = #{userId}
+          and status = 'ACTIVE'
+        limit 1
+    </select>
+
+    <select id="findCouponsByMerchantId" resultType="com.smartlife.modules.merchantadmin.dto.MerchantAdminCouponItemResponse">
+        select
+            c.id as couponId,
+            c.title,
+            c.coupon_type as couponType,
+            c.status,
+            c.sale_price as salePrice,
+            c.origin_price as originPrice,
+            coalesce(cs.available_stock, 0) as availableStock,
+            date_format(c.start_time, '%Y-%m-%d %H:%i:%s') as startTime,
+            date_format(c.end_time, '%Y-%m-%d %H:%i:%s') as endTime
+        from coupon c
+        left join coupon_stock cs on cs.coupon_id = c.id
+        where c.merchant_id = #{merchantId}
+        order by c.id desc
+    </select>
+
+    <insert id="insertCoupon">
+        insert into coupon (
+            merchant_id,
+            title,
+            coupon_type,
+            origin_price,
+            sale_price,
+            start_time,
+            end_time,
+            status,
+            limit_per_user,
+            description
+        ) values (
+            #{merchantId},
+            #{title},
+            #{couponType},
+            #{originPrice},
+            #{salePrice},
+            #{startTime},
+            #{endTime},
+            #{status},
+            #{limitPerUser},
+            #{description}
+        )
+    </insert>
+
+    <select id="findLastCouponIdByMerchantId" resultType="long">
+        select id
+        from coupon
+        where merchant_id = #{merchantId}
+        order by id desc
+        limit 1
+    </select>
+
+    <insert id="insertCouponStock">
+        insert into coupon_stock (
+            coupon_id,
+            total_stock,
+            available_stock,
+            sold_stock
+        ) values (
+            #{couponId},
+            #{totalStock},
+            #{totalStock},
+            0
+        )
+    </insert>
+
+    <update id="updateCouponStatus">
+        update coupon
+        set status = #{status}
+        where id = #{couponId}
+          and merchant_id = #{merchantId}
+    </update>
+
+    <select id="findReviewsByMerchantId" resultType="com.smartlife.modules.merchantadmin.dto.MerchantAdminReviewItemResponse">
+        select
+            r.id as reviewId,
+            u.nickname as userNickname,
+            r.score,
+            r.content,
+            r.status,
+            date_format(r.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from review r
+        join user u on u.id = r.user_id
+        where r.merchant_id = #{merchantId}
+        order by r.created_at desc
+    </select>
+
+    <select id="findPostsByMerchantId" resultType="com.smartlife.modules.merchantadmin.dto.MerchantAdminPostItemResponse">
+        select
+            p.id as postId,
+            p.post_type as postType,
+            p.title,
+            u.nickname as authorName,
+            rel.relation_type as relationType,
+            p.status,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            date_format(p.published_at, '%Y-%m-%d %H:%i:%s') as publishedAt
+        from post_merchant_rel rel
+        join post p on p.id = rel.post_id
+        join user u on u.id = p.author_id
+        where rel.merchant_id = #{merchantId}
+        order by p.published_at desc, p.id desc
+    </select>
+
+    <select id="findVerifyRecordsByMerchantId" resultType="com.smartlife.modules.merchantadmin.dto.MerchantVerifyRecordItemResponse">
+        select
+            vr.id as recordId,
+            o.order_no as orderNo,
+            vr.verify_code as verifyCode,
+            vr.verify_result as verifyResult,
+            date_format(vr.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from verification_record vr
+        join orders o on o.id = vr.order_id
+        where vr.merchant_id = #{merchantId}
+        order by vr.created_at desc
+    </select>
+</mapper>

@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.content.mapper.ContentMapper">
+
+        <select id="findFeedByCityId" resultType="com.smartlife.modules.content.dto.ContentCardResponse">
+        select
+            p.id,
+            p.post_type as postType,
+            p.title,
+            max(coalesce(pm.cover_url, pm.media_url)) as cover,
+            u.id as authorId,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            min(rel.merchant_id) as merchantId,
+            min(m.name) as merchantName
+        from post p
+        left join post_media pm on pm.post_id = p.id
+        left join user u on u.id = p.author_id
+        left join post_merchant_rel rel on rel.post_id = p.id and rel.relation_type in ('PRIMARY', 'RELATED', 'CHECKIN', 'PLACE_MARK')
+        left join merchant m on m.id = rel.merchant_id
+        where p.city_id = #{cityId}
+          and p.status = 'PUBLISHED'
+        group by p.id, p.post_type, p.title, u.id, u.nickname, u.avatar, p.like_count, p.favorite_count, p.comment_count, p.published_at
+        order by p.published_at desc, p.id desc
+        limit #{limit} offset #{offset}
+    </select>
+
+    <select id="findByMerchantId" resultType="com.smartlife.modules.content.dto.ContentCardResponse">
+        select
+            p.id,
+            p.post_type as postType,
+            p.title,
+            max(coalesce(pm.cover_url, pm.media_url)) as cover,
+            u.id as authorId,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            m.id as merchantId,
+            m.name as merchantName
+        from post p
+        left join post_media pm on pm.post_id = p.id
+        left join user u on u.id = p.author_id
+        left join post_merchant_rel rel on rel.post_id = p.id
+        left join merchant m on m.id = rel.merchant_id
+        where rel.merchant_id = #{merchantId}
+          and p.status = 'PUBLISHED'
+        group by p.id, p.post_type, p.title, u.id, u.nickname, u.avatar, p.like_count, p.favorite_count, p.comment_count, m.id, m.name
+        order by p.published_at desc
+        limit 4
+    </select>
+
+    <select id="findPublishedFeed" resultType="com.smartlife.modules.content.dto.ContentFeedRecord">
+        select
+            p.id,
+            p.post_type as postType,
+            p.title,
+            max(coalesce(pm.cover_url, pm.media_url)) as cover,
+            u.id as authorId,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            cp.bio as authorBio,
+            cp.level as authorLevel,
+            cp.growth_value as authorGrowthValue,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            p.city_id as cityId,
+            p.district_id as districtId,
+            p.status,
+            date_format(p.published_at, '%Y-%m-%d %H:%i:%s') as publishedAt,
+            min(rel.merchant_id) as merchantId,
+            min(m.name) as merchantName
+        from post p
+        join user u on u.id = p.author_id
+        left join creator_profile cp on cp.user_id = u.id
+        left join post_media pm on pm.post_id = p.id
+        left join post_merchant_rel rel on rel.post_id = p.id and rel.relation_type in ('PRIMARY', 'RELATED', 'CHECKIN', 'PLACE_MARK')
+        left join merchant m on m.id = rel.merchant_id
+        where p.status = 'PUBLISHED'
+          and (#{cityId} is null or p.city_id = #{cityId})
+          and (#{districtId} is null or p.district_id = #{districtId})
+          and (#{authorId} is null or p.author_id = #{authorId})
+          and (#{postType} is null or #{postType} = '' or p.post_type = #{postType})
+        group by
+            p.id, p.post_type, p.title, u.id, u.nickname, u.avatar, cp.bio, cp.level, cp.growth_value,
+            p.like_count, p.favorite_count, p.comment_count, p.city_id, p.district_id, p.status, p.published_at
+        order by p.published_at desc, p.id desc
+        limit #{limit} offset #{offset}
+    </select>
+
+    <select id="findDetailById" resultType="com.smartlife.modules.content.dto.ContentDetailRecord">
+        select
+            p.id,
+            p.author_id as authorId,
+            p.post_type as postType,
+            p.title,
+            p.content,
+            p.city_id as cityId,
+            p.district_id as districtId,
+            p.status,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            p.share_count as shareCount,
+            date_format(p.published_at, '%Y-%m-%d %H:%i:%s') as publishedAt,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            cp.bio as authorBio,
+            cp.level as authorLevel,
+            cp.growth_value as authorGrowthValue
+        from post p
+        join user u on u.id = p.author_id
+        left join creator_profile cp on cp.user_id = u.id
+        where p.id = #{postId}
+        limit 1
+    </select>
+
+    <select id="findMediaByPostId" resultType="com.smartlife.modules.content.entity.PostMediaEntity">
+        select id, post_id as postId, media_type as mediaType, media_url as mediaUrl, cover_url as coverUrl, sort_order as sortOrder
+        from post_media
+        where post_id = #{postId}
+        order by sort_order asc, id asc
+    </select>
+
+    <select id="findTopicsByPostId" resultType="string">
+        select pt.name
+        from post_topic_rel rel
+        join post_topic pt on pt.id = rel.topic_id
+        where rel.post_id = #{postId}
+        order by pt.id asc
+    </select>
+
+    <select id="findTopicIdsByPostId" resultType="long">
+        select topic_id
+        from post_topic_rel
+        where post_id = #{postId}
+        order by topic_id asc
+    </select>
+
+    <select id="findMerchantIdsByPostId" resultType="long">
+        select merchant_id
+        from post_merchant_rel
+        where post_id = #{postId}
+        order by merchant_id asc
+    </select>
+
+    <select id="findCommentsByPostId" resultType="com.smartlife.modules.content.dto.ContentCommentRecord">
+        select
+            pc.id,
+            u.id as userId,
+            u.nickname as userNickname,
+            u.avatar as userAvatar,
+            pc.content,
+            date_format(pc.created_at, '%Y-%m-%d %H:%i:%s') as createdAt
+        from post_comment pc
+        join user u on u.id = pc.user_id
+        where pc.post_id = #{postId}
+          and pc.status = 'PUBLISHED'
+        order by pc.created_at desc, pc.id desc
+        limit 20
+    </select>
+
+    <select id="findRelatedPostsByCityId" resultType="com.smartlife.modules.content.dto.ContentFeedRecord">
+        select
+            p.id,
+            p.post_type as postType,
+            p.title,
+            max(coalesce(pm.cover_url, pm.media_url)) as cover,
+            u.id as authorId,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            cp.bio as authorBio,
+            cp.level as authorLevel,
+            cp.growth_value as authorGrowthValue,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            p.city_id as cityId,
+            p.district_id as districtId,
+            p.status,
+            date_format(p.published_at, '%Y-%m-%d %H:%i:%s') as publishedAt,
+            min(rel.merchant_id) as merchantId,
+            min(m.name) as merchantName
+        from post p
+        join user u on u.id = p.author_id
+        left join creator_profile cp on cp.user_id = u.id
+        left join post_media pm on pm.post_id = p.id
+        left join post_merchant_rel rel on rel.post_id = p.id and rel.relation_type in ('PRIMARY', 'RELATED', 'CHECKIN', 'PLACE_MARK')
+        left join merchant m on m.id = rel.merchant_id
+        where p.status = 'PUBLISHED'
+          and p.city_id = #{cityId}
+          and p.id != #{excludePostId}
+        group by
+            p.id, p.post_type, p.title, u.id, u.nickname, u.avatar, cp.bio, cp.level, cp.growth_value,
+            p.like_count, p.favorite_count, p.comment_count, p.city_id, p.district_id, p.status, p.published_at
+        order by p.published_at desc, p.id desc
+        limit #{limit}
+    </select>
+
+    <select id="findPostsByAuthorId" resultType="com.smartlife.modules.content.dto.ContentFeedRecord">
+        select
+            p.id,
+            p.post_type as postType,
+            p.title,
+            max(coalesce(pm.cover_url, pm.media_url)) as cover,
+            u.id as authorId,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            cp.bio as authorBio,
+            cp.level as authorLevel,
+            cp.growth_value as authorGrowthValue,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            p.city_id as cityId,
+            p.district_id as districtId,
+            p.status,
+            date_format(p.published_at, '%Y-%m-%d %H:%i:%s') as publishedAt,
+            min(rel.merchant_id) as merchantId,
+            min(m.name) as merchantName
+        from post p
+        join user u on u.id = p.author_id
+        left join creator_profile cp on cp.user_id = u.id
+        left join post_media pm on pm.post_id = p.id
+        left join post_merchant_rel rel on rel.post_id = p.id and rel.relation_type in ('PRIMARY', 'RELATED', 'CHECKIN', 'PLACE_MARK')
+        left join merchant m on m.id = rel.merchant_id
+        where p.author_id = #{authorId}
+          and p.post_type in ('NOTE', 'SHORT_VIDEO')
+          and p.status = #{status}
+        group by
+            p.id, p.post_type, p.title, u.id, u.nickname, u.avatar, cp.bio, cp.level, cp.growth_value,
+            p.like_count, p.favorite_count, p.comment_count, p.city_id, p.district_id, p.status, p.published_at
+        order by p.published_at desc, p.id desc
+        limit #{limit}
+    </select>
+
+    <select id="findGuidesByAuthorId" resultType="com.smartlife.modules.content.dto.ContentFeedRecord">
+        select
+            p.id,
+            p.post_type as postType,
+            p.title,
+            max(coalesce(pm.cover_url, pm.media_url)) as cover,
+            u.id as authorId,
+            u.nickname as authorName,
+            u.avatar as authorAvatar,
+            cp.bio as authorBio,
+            cp.level as authorLevel,
+            cp.growth_value as authorGrowthValue,
+            p.like_count as likeCount,
+            p.favorite_count as favoriteCount,
+            p.comment_count as commentCount,
+            p.city_id as cityId,
+            p.district_id as districtId,
+            p.status,
+            date_format(p.published_at, '%Y-%m-%d %H:%i:%s') as publishedAt,
+            min(rel.merchant_id) as merchantId,
+            min(m.name) as merchantName
+        from post p
+        join user u on u.id = p.author_id
+        left join creator_profile cp on cp.user_id = u.id
+        left join post_media pm on pm.post_id = p.id
+        left join post_merchant_rel rel on rel.post_id = p.id and rel.relation_type in ('PRIMARY', 'RELATED', 'CHECKIN', 'PLACE_MARK')
+        left join merchant m on m.id = rel.merchant_id
+        where p.author_id = #{authorId}
+          and p.post_type = 'GUIDE'
+          and p.status = #{status}
+        group by
+            p.id, p.post_type, p.title, u.id, u.nickname, u.avatar, cp.bio, cp.level, cp.growth_value,
+            p.like_count, p.favorite_count, p.comment_count, p.city_id, p.district_id, p.status, p.published_at
+        order by p.published_at desc, p.id desc
+        limit #{limit}
+    </select>
+
+    <select id="findPublishedRankingIdsByAuthorId" resultType="long">
+        select distinct rbi.board_id
+        from ranking_board_item rbi
+        join post_merchant_rel rel on rel.merchant_id = rbi.merchant_id
+        join post p on p.id = rel.post_id
+        where p.author_id = #{authorId}
+          and p.status = 'PUBLISHED'
+        order by rbi.board_id asc
+        limit 6
+    </select>
+
+    <select id="hasUserLiked" resultType="int">
+        select count(1)
+        from post_like
+        where post_id = #{postId}
+          and user_id = #{userId}
+    </select>
+
+    <select id="hasUserFavorited" resultType="int">
+        select count(1)
+        from post_favorite
+        where post_id = #{postId}
+          and user_id = #{userId}
+    </select>
+
+    <select id="hasUserFollowedAuthor" resultType="int">
+        select count(1)
+        from user_follow
+        where user_id = #{userId}
+          and followed_user_id = #{authorId}
+    </select>
+
+    <select id="findLike" resultType="com.smartlife.modules.content.entity.PostLikeEntity">
+        select id, post_id as postId, user_id as userId, created_at as createdAt
+        from post_like
+        where post_id = #{postId}
+          and user_id = #{userId}
+        limit 1
+    </select>
+
+    <insert id="insertLike" parameterType="com.smartlife.modules.content.entity.PostLikeEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into post_like (post_id, user_id, created_at)
+        values (#{postId}, #{userId}, now())
+    </insert>
+
+    <delete id="deleteLike">
+        delete from post_like
+        where id = #{id}
+    </delete>
+
+    <select id="findFavorite" resultType="com.smartlife.modules.content.entity.PostFavoriteEntity">
+        select id, post_id as postId, user_id as userId, created_at as createdAt
+        from post_favorite
+        where post_id = #{postId}
+          and user_id = #{userId}
+        limit 1
+    </select>
+
+    <insert id="insertFavorite" parameterType="com.smartlife.modules.content.entity.PostFavoriteEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into post_favorite (post_id, user_id, created_at)
+        values (#{postId}, #{userId}, now())
+    </insert>
+
+    <delete id="deleteFavorite">
+        delete from post_favorite
+        where id = #{id}
+    </delete>
+
+    <update id="updateLikeCount">
+        update post
+        set like_count = greatest(like_count + #{delta}, 0)
+        where id = #{postId}
+    </update>
+
+    <update id="updateFavoriteCount">
+        update post
+        set favorite_count = greatest(favorite_count + #{delta}, 0)
+        where id = #{postId}
+    </update>
+
+    <update id="updateCommentCount">
+        update post
+        set comment_count = greatest(comment_count + #{delta}, 0)
+        where id = #{postId}
+    </update>
+
+    <insert id="insertComment" parameterType="com.smartlife.modules.content.entity.PostCommentEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into post_comment (post_id, user_id, content, status, created_at)
+        values (#{postId}, #{userId}, #{content}, #{status}, now())
+    </insert>
+
+    <insert id="insertPost" parameterType="com.smartlife.modules.content.entity.PostEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into post (
+            author_id, post_type, title, content, city_id, district_id, status,
+            like_count, favorite_count, comment_count, share_count, published_at
+        ) values (
+            #{authorId}, #{postType}, #{title}, #{content}, #{cityId}, #{districtId}, #{status},
+            #{likeCount}, #{favoriteCount}, #{commentCount}, #{shareCount}, #{publishedAt}
+        )
+    </insert>
+
+    <update id="updatePost" parameterType="com.smartlife.modules.content.entity.PostEntity">
+        update post
+        set post_type = #{postType},
+            title = #{title},
+            content = #{content},
+            city_id = #{cityId},
+            district_id = #{districtId},
+            status = #{status},
+            published_at = #{publishedAt}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMediaByPostId">
+        delete from post_media
+        where post_id = #{postId}
+    </delete>
+
+    <insert id="insertMediaBatch">
+        insert into post_media (post_id, media_type, media_url, cover_url, sort_order)
+        values
+        <foreach collection="items" item="item" separator=",">
+            (#{item.postId}, #{item.mediaType}, #{item.mediaUrl}, #{item.coverUrl}, #{item.sortOrder})
+        </foreach>
+    </insert>
+
+    <delete id="deleteTopicRelationsByPostId">
+        delete from post_topic_rel
+        where post_id = #{postId}
+    </delete>
+
+    <insert id="insertTopicRelations">
+        insert into post_topic_rel (post_id, topic_id)
+        values
+        <foreach collection="items" item="item" separator=",">
+            (#{item.postId}, #{item.topicId})
+        </foreach>
+    </insert>
+
+    <delete id="deleteMerchantRelationsByPostId">
+        delete from post_merchant_rel
+        where post_id = #{postId}
+    </delete>
+
+    <insert id="insertMerchantRelations">
+        insert into post_merchant_rel (post_id, merchant_id, relation_type)
+        values
+        <foreach collection="items" item="item" separator=",">
+            (#{item.postId}, #{item.merchantId}, #{item.relationType})
+        </foreach>
+    </insert>
+
+    <select id="countInteractionsByAuthorId" resultType="com.smartlife.modules.content.dto.PostInteractionCountRecord">
+        select
+            coalesce((select count(1) from user_follow where followed_user_id = #{authorId}), 0) as fansCount,
+            coalesce((select count(1) from user_follow where user_id = #{authorId}), 0) as followCount,
+            coalesce((select sum(like_count) from post where author_id = #{authorId} and status = 'PUBLISHED'), 0) as likeReceivedCount
+    </select>
+</mapper>

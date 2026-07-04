@@ -1,0 +1,22 @@
+.card {
+  display: grid;
+  gap: 10px;
+  padding: var(--sl-space-5);
+  border: 1px solid var(--sl-color-border-soft);
+  border-radius: var(--sl-radius-xl);
+  background: var(--sl-color-surface-card);
+  box-shadow: var(--sl-shadow-card);
+}
+
+.title {
+  margin: 0;
+  color: var(--sl-color-text-primary);
+  font-size: 18px;
+}
+
+.description {
+  margin: 0;
+  color: var(--sl-color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}

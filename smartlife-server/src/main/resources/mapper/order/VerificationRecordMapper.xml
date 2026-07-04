@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.order.mapper.VerificationRecordMapper">
+
+    <insert id="insert" parameterType="com.smartlife.modules.order.entity.VerificationRecordEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into verification_record (
+            order_id,
+            merchant_id,
+            operator_id,
+            verify_code,
+            verify_result
+        ) values (
+            #{orderId},
+            #{merchantId},
+            #{operatorId},
+            #{verifyCode},
+            #{verifyResult}
+        )
+    </insert>
+</mapper>

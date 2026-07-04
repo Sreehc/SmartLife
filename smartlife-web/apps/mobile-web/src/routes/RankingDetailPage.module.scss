@@ -1,0 +1,106 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #6f604f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero,
+.panel,
+.heroSkeleton,
+.panelSkeleton {
+  border-radius: 26px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+}
+
+.hero {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  background: linear-gradient(145deg, rgba(255, 240, 229, 0.92), rgba(255, 255, 255, 0.88));
+}
+
+.eyebrow {
+  margin: 0;
+  color: #bd552f;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.hero p {
+  margin: 0;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelHeader h2,
+.panelHeader span {
+  margin: 0;
+}
+
+.linkList,
+.contentGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.linkCard,
+.contentCard {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 250, 245, 0.88);
+  color: #2a211d;
+  text-align: left;
+}
+
+.linkCard strong,
+.linkCard span {
+  margin: 0;
+}
+
+.contentCard {
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+}
+
+.contentCard img {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.contentCard span,
+.contentCard h3,
+.contentCard p {
+  margin: 0;
+}
+
+.heroSkeleton,
+.panelSkeleton {
+  min-height: 140px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.4), rgba(255, 246, 237, 0.82), rgba(255, 255, 255, 0.4));
+}

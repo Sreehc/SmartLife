@@ -1,0 +1,49 @@
+.page {
+  display: grid;
+  gap: 20px;
+}
+
+.hero,
+.panel,
+.resultCard {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.hero p,
+.hero h1,
+.hero span,
+.resultCard p,
+.resultCard span {
+  margin: 0;
+}
+
+.hero p,
+.hero span,
+.resultCard p,
+.resultCard span {
+  color: #6f6154;
+}
+
+.hero h1,
+.resultCard strong {
+  color: #1f1a17;
+}
+
+.panel label {
+  display: grid;
+  gap: 8px;
+}
+
+.panel input {
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 26, 23, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  font: inherit;
+}

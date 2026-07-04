@@ -1,0 +1,79 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #6f604f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #251d18 0%, #5d4638 100%);
+  color: #fff6ed;
+}
+
+.eyebrow {
+  margin: 0;
+  color: rgba(255, 246, 237, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.hero p {
+  margin: 0;
+}
+
+.tabRow {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.tabButton {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  color: #695b4e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tabButtonActive {
+  background: #1f1a17;
+  color: #fff8ef;
+}
+
+.list {
+  display: grid;
+  gap: 14px;
+}
+
+.listCard {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #2a211d;
+  text-align: left;
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.listCard h2,
+.listCard p,
+.listCard strong {
+  margin: 0;
+}

@@ -1,0 +1,61 @@
+.shell {
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 110, 64, 0.16), transparent 28%),
+    linear-gradient(180deg, #fffaf4 0%, #fff 100%);
+}
+
+.header {
+  display: grid;
+  gap: 8px;
+  margin: 0 auto 20px;
+  max-width: 960px;
+}
+
+.brand {
+  color: var(--sl-color-brand);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--sl-color-text-primary);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--sl-color-text-secondary);
+  font-size: 14px;
+}
+
+.content {
+  margin: 0 auto;
+  max-width: 960px;
+  display: grid;
+  gap: var(--sl-space-5);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 4px 0 0;
+  list-style: none;
+}
+
+.navItem {
+  padding: 6px 12px;
+  border: 1px solid var(--sl-color-border-soft);
+  border-radius: var(--sl-radius-pill);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--sl-color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.user.mapper.UserMapper">
+
+    <resultMap id="UserMap" type="com.smartlife.modules.user.entity.UserEntity">
+        <id property="id" column="id"/>
+        <result property="mobile" column="mobile"/>
+        <result property="email" column="email"/>
+        <result property="nickname" column="nickname"/>
+        <result property="avatar" column="avatar"/>
+        <result property="status" column="status"/>
+        <result property="defaultCityId" column="default_city_id"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findByEmail" resultMap="UserMap">
+        select *
+        from user
+        where email = #{email}
+        limit 1
+    </select>
+
+    <select id="findById" resultMap="UserMap">
+        select *
+        from user
+        where id = #{id}
+        limit 1
+    </select>
+
+    <insert id="insert" parameterType="com.smartlife.modules.user.entity.UserEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into user (mobile, email, nickname, avatar, status, default_city_id)
+        values (#{mobile}, #{email}, #{nickname}, #{avatar}, #{status}, #{defaultCityId})
+    </insert>
+
+    <select id="findDefaultCityIdByCode" resultType="long">
+        select id
+        from city
+        where code = #{code}
+        limit 1
+    </select>
+</mapper>

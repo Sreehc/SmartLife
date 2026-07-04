@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.chat.mapper.ChatMapper">
+
+    <insert id="insertSession" parameterType="com.smartlife.modules.chat.entity.ChatSessionEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into chat_session (
+            user_id,
+            merchant_id,
+            order_id,
+            status,
+            source,
+            context_payload,
+            transfer_status,
+            transfer_reason,
+            closed_reason,
+            closed_at,
+            last_message_at
+        ) values (
+            #{userId},
+            #{merchantId},
+            #{orderId},
+            #{status},
+            #{source},
+            #{contextPayload},
+            #{transferStatus},
+            #{transferReason},
+            #{closedReason},
+            #{closedAt},
+            #{lastMessageAt}
+        )
+    </insert>
+
+    <select id="findSessionById" resultType="com.smartlife.modules.chat.dto.ChatSessionRecord">
+        select
+            id,
+            user_id as userId,
+            merchant_id as merchantId,
+            order_id as orderId,
+            status,
+            source,
+            context_payload as contextPayload,
+            transfer_status as transferStatus,
+            transfer_reason as transferReason,
+            closed_reason as closedReason,
+            created_at as createdAt,
+            closed_at as closedAt,
+            last_message_at as lastMessageAt
+        from chat_session
+        where id = #{sessionId}
+        limit 1
+    </select>
+
+    <select id="findMessagesBySessionId" resultType="com.smartlife.modules.chat.dto.ChatMessageRecord">
+        select
+            id,
+            session_id as sessionId,
+            sender_type as senderType,
+            message_type as messageType,
+            content,
+            structured_payload as structuredPayload,
+            sender_id as senderId,
+            reply_status as replyStatus,
+            tool_name as toolName,
+            created_at as createdAt
+        from chat_message
+        where session_id = #{sessionId}
+        order by created_at asc, id asc
+    </select>
+
+    <insert id="insertMessage" parameterType="com.smartlife.modules.chat.entity.ChatMessageEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into chat_message (
+            session_id,
+            sender_type,
+            message_type,
+            content,
+            structured_payload,
+            sender_id,
+            reply_status,
+            tool_name
+        ) values (
+            #{sessionId},
+            #{senderType},
+            #{messageType},
+            #{content},
+            #{structuredPayload},
+            #{senderId},
+            #{replyStatus},
+            #{toolName}
+        )
+    </insert>
+
+    <update id="updateSessionTransfer">
+        update chat_session
+        set status = #{status},
+            transfer_status = #{transferStatus},
+            transfer_reason = #{transferReason},
+            last_message_at = #{lastMessageAt}
+        where id = #{sessionId}
+    </update>
+
+    <update id="closeSession">
+        update chat_session
+        set status = #{status},
+            closed_reason = #{closedReason},
+            closed_at = #{closedAt}
+        where id = #{sessionId}
+          and status != 'CLOSED'
+    </update>
+
+    <update id="updateLastMessageAt">
+        update chat_session
+        set last_message_at = #{lastMessageAt}
+        where id = #{sessionId}
+    </update>
+
+    <insert id="insertToolCallLog" parameterType="com.smartlife.modules.chat.entity.AiToolCallLogEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into ai_tool_call_log (
+            session_id,
+            trace_id,
+            tool_name,
+            request_payload,
+            response_payload,
+            call_status,
+            latency_ms,
+            fallback_used,
+            error_message
+        ) values (
+            #{sessionId},
+            #{traceId},
+            #{toolName},
+            #{requestPayload},
+            #{responsePayload},
+            #{callStatus},
+            #{latencyMs},
+            #{fallbackUsed},
+            #{errorMessage}
+        )
+    </insert>
+
+    <insert id="insertCustomerServiceMessage">
+        insert into message (
+            user_id,
+            message_type,
+            title,
+            content,
+            is_read,
+            biz_id
+        ) values (
+            #{userId},
+            'CUSTOMER_SERVICE',
+            #{title},
+            #{content},
+            0,
+            #{bizId}
+        )
+    </insert>
+</mapper>

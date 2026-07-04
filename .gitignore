@@ -1,0 +1,45 @@
+# ── 依赖 / 构建产物 ────────────────────────────
+# Node (前端)
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+
+# Java (后端)
+target/
+**/target/
+*.class
+
+# Python (AI 服务)
+__pycache__/
+**/__pycache__/
+*.pyc
+smartlife-ai/.venv/
+.venv/
+
+# ── 环境变量 / 密钥 ──────────────────────────────
+# 忽略所有 .env（含误命名的 .env.example.env），仅保留 .env.example 模板
+.env
+*.env
+!.env.example
+!**/.env.example
+.env.local
+.env.*.local
+# Spring 本地覆盖配置（含真实密钥/token），仅保留 .example 模板
+application-local.yml
+**/application-local.yml
+!**/application-local.yml.example
+
+# ── 数据 / 运行时产物 ────────────────────────────
+smartlife-ai/data/chroma/
+smartlife-ai/logs/
+
+# ── 日志 / 临时 ────────────────────────────────
+*.log
+
+# ── IDE / 系统 ────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+.claude/

@@ -1,0 +1,65 @@
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.backLink {
+  width: fit-content;
+  color: #725f50;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.panel,
+.card,
+.skeletonCard {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.panel,
+.card {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #c45d2f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel h1,
+.panel p,
+.card strong,
+.card p,
+.card span {
+  margin: 0;
+}
+
+.panel p,
+.card p {
+  color: #6f5d4c;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  text-align: left;
+}
+
+.skeletonCard {
+  min-height: 120px;
+  background: linear-gradient(120deg, rgba(239, 232, 222, 0.92), rgba(248, 242, 235, 0.96));
+}

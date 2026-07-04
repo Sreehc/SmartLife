@@ -1,0 +1,197 @@
+.page {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #bd552f;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 0;
+  color: #211a16;
+  font-family: 'Iowan Old Style', 'Songti SC', 'STSong', serif;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.backLink {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #5f5145;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.modeRow,
+.topicWrap,
+.merchantGrid,
+.mediaPreviewGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.modeChip,
+.topicChip {
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #655746;
+  font-weight: 700;
+}
+
+.modeChipActive,
+.topicChipActive {
+  background: #1f1a17;
+  color: #fff8ef;
+}
+
+.formSection,
+.summaryCard,
+.successNotice {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 26px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.fieldGroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  color: #4e4035;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 251, 247, 0.94);
+  color: #2a211d;
+}
+
+.merchantCard {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  min-width: 180px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 251, 247, 0.94);
+  color: #2a211d;
+  text-align: left;
+}
+
+.merchantCardActive {
+  border-color: rgba(241, 84, 31, 0.34);
+  background: rgba(255, 235, 222, 0.92);
+}
+
+.merchantCard strong,
+.merchantCard span,
+.summaryCard h2,
+.summaryCard p,
+.successNotice strong {
+  margin: 0;
+}
+
+.uploadBox {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border: 1px dashed rgba(31, 26, 23, 0.2);
+  border-radius: 22px;
+  background: rgba(255, 248, 241, 0.9);
+  color: #43372d;
+}
+
+.uploadBox input {
+  display: none;
+}
+
+.uploadBox strong,
+.uploadBox small {
+  margin: 0;
+}
+
+.mediaPreview {
+  display: grid;
+  gap: 6px;
+}
+
+.mediaPreview img {
+  width: 104px;
+  height: 104px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.mediaPreview span {
+  color: #7a6a59;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.successNotice {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.successNotice button {
+  border: 0;
+  background: transparent;
+  color: #8b5233;
+  font-weight: 700;
+}
+
+.actionBar {
+  position: sticky;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+}
+
+.secondaryAction {
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #2b221d;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .fieldGroup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

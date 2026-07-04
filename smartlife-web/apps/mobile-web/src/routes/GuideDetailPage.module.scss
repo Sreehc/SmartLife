@@ -1,0 +1,154 @@
+.page {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 14px;
+}
+
+.loadingPage,
+.errorPage {
+  display: grid;
+  gap: 18px;
+}
+
+.backLink,
+.backButton {
+  width: fit-content;
+  color: #6f604f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero,
+.panel,
+.heroSkeleton,
+.panelSkeleton {
+  border-radius: 28px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+}
+
+.hero {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  color: #fff8ef;
+  background: linear-gradient(145deg, #241b17 0%, #6c4a34 100%);
+}
+
+.eyebrow {
+  margin: 0;
+  color: rgba(255, 248, 239, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.hero p {
+  margin: 0;
+}
+
+.sceneTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sceneTags span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 30px rgba(60, 44, 26, 0.08);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelHeader h2,
+.panelHeader span {
+  margin: 0;
+}
+
+.authorCard,
+.linkCard,
+.relatedCard {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(31, 26, 23, 0.08);
+  background: rgba(255, 250, 245, 0.88);
+  color: #2a211d;
+  text-align: left;
+}
+
+.authorCard {
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+}
+
+.authorCard img {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.authorCard strong,
+.authorCard p,
+.linkCard strong,
+.linkCard span {
+  margin: 0;
+}
+
+.content {
+  margin: 0;
+  color: #4e4035;
+  line-height: 1.7;
+}
+
+.linkList,
+.relatedGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.relatedCard {
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+}
+
+.relatedCard img {
+  width: 90px;
+  height: 90px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.relatedCard span,
+.relatedCard h3 {
+  margin: 0;
+}
+
+.actionBar {
+  position: sticky;
+  bottom: 18px;
+}
+
+.heroSkeleton,
+.panelSkeleton {
+  min-height: 160px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.4), rgba(255, 246, 237, 0.82), rgba(255, 255, 255, 0.4));
+}

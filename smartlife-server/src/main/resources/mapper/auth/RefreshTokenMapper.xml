@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartlife.modules.auth.mapper.RefreshTokenMapper">
+
+    <resultMap id="RefreshTokenMap" type="com.smartlife.modules.auth.entity.UserRefreshTokenEntity">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="tokenHash" column="token_hash"/>
+        <result property="deviceType" column="device_type"/>
+        <result property="expireAt" column="expire_at"/>
+        <result property="revokedAt" column="revoked_at"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.smartlife.modules.auth.entity.UserRefreshTokenEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into user_refresh_token (user_id, token_hash, device_type, expire_at)
+        values (#{userId}, #{tokenHash}, #{deviceType}, #{expireAt})
+    </insert>
+
+    <select id="findActiveByTokenHash" resultMap="RefreshTokenMap">
+        select *
+        from user_refresh_token
+        where token_hash = #{tokenHash}
+          and revoked_at is null
+        limit 1
+    </select>
+
+    <update id="revokeByTokenHash">
+        update user_refresh_token
+        set revoked_at = now()
+        where token_hash = #{tokenHash}
+          and revoked_at is null
+    </update>
+
+    <update id="revokeByUserId">
+        update user_refresh_token
+        set revoked_at = now()
+        where user_id = #{userId}
+          and revoked_at is null
+    </update>
+</mapper>
